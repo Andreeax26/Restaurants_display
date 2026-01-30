@@ -1,6 +1,3 @@
-export function RestaurantDetails(){
-    return(
-         <div>details</div>
-    )
-};
-   
+export function RestaurantDetails() {
+  return <div>details</div>;
+}
