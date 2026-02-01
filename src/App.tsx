@@ -1,7 +1,7 @@
 import { Routes, Route } from "react-router-dom";
 import { RestaurantsListings } from "./pages/RestaurantsListings";
 import { RestaurantDetails } from "./pages/RestaurantDetails";
-import { Layout } from "./components/Layout";
+import Layout from "./components/Layout";
 
 function App() {
   return (
