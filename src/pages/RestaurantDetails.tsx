@@ -1,6 +1,2 @@
-export function RestaurantDetails(){
-    return(
-         <div>details</div>
-    )
-};
-   
+const RestaurantDetails = () => <div>details</div>;
+export default RestaurantDetails;
