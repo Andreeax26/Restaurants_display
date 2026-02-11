@@ -2,9 +2,10 @@ import "tailwindcss";
 import { FaSearch } from "react-icons/fa";
 import { HiOutlineMoon } from "react-icons/hi2";
 import logo from "../assets/logo.png";
+import "../styles/tailwind.css";
 
 const Navbar = () => (
-  <header className="w-full bg-[#FAF8F4] shadow-sm">
+  <nav className="w-full bg-nav-background shadow-sm">
     <div className="mx-auto max-w-7xl px-4 py-3">
       <div className="relative">
         {/* TOP ROW: left brand + right actions */}
@@ -15,6 +16,7 @@ const Navbar = () => (
               src={logo}
               alt="FlavorFeed logo"
               className="h-10 w-auto shrink-0"
+              aria-label="Restaurant Logo"
             />
             <div className="text-lg font-bold text-black font-poppins">
               FlavorFeed
@@ -35,14 +37,14 @@ const Navbar = () => (
               type="button"
               className="
                 rounded-md
-                bg-[#E8E1D8]
+                bg-btn-browse
                 px-4 md:px-5
                 py-2
                 text-sm font-medium
                 text-black
-                hover:bg-[#E0D8CC]
-                whitespace-nowrap
-              "
+                hover:bg-btn-browse-hover
+                whitespace-nowrap"
+              aria-label="Browse Restaurants Button"
             >
               Browse
             </button>
@@ -57,6 +59,7 @@ const Navbar = () => (
               size={14}
             />
             <input
+              id="search-restaurants"
               type="search"
               placeholder="Search restaurants..."
               className="
@@ -85,6 +88,7 @@ const Navbar = () => (
               size={14}
             />
             <input
+              id="search-restaurants-desktop"
               type="search"
               placeholder="Search restaurants..."
               className="
@@ -106,7 +110,7 @@ const Navbar = () => (
         </div>
       </div>
     </div>
-  </header>
+  </nav>
 );
 
 export default Navbar;
