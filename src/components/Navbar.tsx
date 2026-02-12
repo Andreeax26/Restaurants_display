@@ -1,7 +1,7 @@
-import { FaSearch } from "react-icons/fa";
 import { HiOutlineMoon } from "react-icons/hi2";
 import logo from "../assets/logo.png";
 import "../styles/tailwind.css";
+import SearchBar from "./SearchBar";
 
 const Navbar = () => (
   <nav className="w-full bg-nav-background shadow-sm">
@@ -66,29 +66,7 @@ const Navbar = () => (
             xl:w-[640px]
           "
         >
-          <FaSearch
-            className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
-            size={14}
-          />
-          <input
-            id="search-restaurants"
-            type="search"
-            placeholder="Search restaurants..."
-            className="
-              w-full
-              rounded-md
-              border border-gray-300
-              bg-white
-              pl-9
-              py-2
-              text-sm
-              placeholder-gray-400
-              focus:outline-none
-              focus:ring-2
-              focus:black
-              focus:border-transparent
-            "
-          />
+          <SearchBar />
         </div>
       </div>
     </div>
