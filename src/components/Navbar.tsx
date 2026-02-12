@@ -1,4 +1,3 @@
-import "tailwindcss";
 import { FaSearch } from "react-icons/fa";
 import { HiOutlineMoon } from "react-icons/hi2";
 import logo from "../assets/logo.png";
@@ -43,7 +42,8 @@ const Navbar = () => (
                 text-sm font-medium
                 text-black
                 hover:bg-btn-browse-hover
-                whitespace-nowrap"
+                whitespace-nowrap
+              "
               aria-label="Browse Restaurants Button"
             >
               Browse
@@ -51,62 +51,44 @@ const Navbar = () => (
           </div>
         </div>
 
-        {/* SEARCH (mobile) */}
-        <div className="mt-3 md:mt-0 md:h-0">
-          <div className="relative w-full md:hidden">
-            <FaSearch
-              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
-              size={14}
-            />
-            <input
-              id="search-restaurants"
-              type="search"
-              placeholder="Search restaurants..."
-              className="
-                w-full
-                rounded-md
-                border border-gray-300
-                bg-white
-                pl-9
-                py-2
-                text-sm
-                placeholder-gray-400
-                focus:outline-none
-                focus:ring-2
-                focus:ring-orange-400
-                focus:border-transparent
-              "
-            />
-          </div>
-        </div>
+        {/*SEARCH */}
+        <div
+          className="
+            mt-3
+            relative
 
-        {/* SEARCH (md+):on iPad */}
-        <div className="hidden md:block md:absolute md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2">
-          <div className="relative w-[min(58vw,360px)] lg:w-[520px] xl:w-[640px]">
-            <FaSearch
-              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
-              size={14}
-            />
-            <input
-              id="search-restaurants-desktop"
-              type="search"
-              placeholder="Search restaurants..."
-              className="
-                w-full
-                rounded-md
-                border border-gray-300
-                bg-white
-                pl-9
-                py-2
-                text-sm
-                placeholder-gray-400
-                focus:outline-none
-                focus:ring-2
-                focus:ring-orange-400
-                focus:border-transparent
-              "
-            />
-          </div>
+            md:mt-0
+            md:absolute md:left-1/2 md:top-1/2
+            md:-translate-x-1/2 md:-translate-y-1/2
+            md:w-[min(58vw,360px)]
+
+            lg:w-[520px]
+            xl:w-[640px]
+          "
+        >
+          <FaSearch
+            className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+            size={14}
+          />
+          <input
+            id="search-restaurants"
+            type="search"
+            placeholder="Search restaurants..."
+            className="
+              w-full
+              rounded-md
+              border border-gray-300
+              bg-white
+              pl-9
+              py-2
+              text-sm
+              placeholder-gray-400
+              focus:outline-none
+              focus:ring-2
+              focus:black
+              focus:border-transparent
+            "
+          />
         </div>
       </div>
     </div>
