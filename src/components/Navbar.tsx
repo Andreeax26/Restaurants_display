@@ -56,14 +56,11 @@ const Navbar = () => (
           className="
             mt-3
             relative
-
+            w-full
             md:mt-0
-            md:absolute md:left-1/2 md:top-1/2
-            md:-translate-x-1/2 md:-translate-y-1/2
-            md:w-[min(58vw,360px)]
-
-            lg:w-[520px]
-            xl:w-[640px]
+            lg:absolute lg:left-1/2 lg:top-1/2
+            lg:-translate-x-1/2 lg:-translate-y-1/2
+            lg:w-1/2
           "
         >
           <SearchBar />

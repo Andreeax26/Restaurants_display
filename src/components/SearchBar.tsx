@@ -22,7 +22,7 @@ const SearchBar = () => {
               placeholder-gray-400
               focus:outline-none
               focus:ring-2
-              focus:black
+              focus:ring-black
               focus:border-transparent
             "
       />
