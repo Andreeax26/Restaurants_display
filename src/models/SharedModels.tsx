@@ -16,7 +16,7 @@ export type Restaurant = {
     sunday?: string;
   };
   location: {
-    adress: string;
+    address: string;
     neighborhood: string;
   };
 };
