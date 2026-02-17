@@ -1,0 +1,196 @@
+[
+  {
+    "id": 1,
+    "name": "Tokyo Ramen House",
+    "imageUrl": "src/assets/1.png",
+    "cuisine": "Japanese",
+    "priceRange": "$$",
+    "description": "Authentic ramen with rich broth and handmade noodles.",
+    "location": {
+      "address": "5th Avenue",
+      "neighborhood": "Midtown"
+    },
+    "hours": {
+      "monday": "11:30 - 21:30",
+      "tuesday": "11:30 - 21:30",
+      "wednesday": "11:30 - 21:30",
+      "thursday": "11:30 - 21:30",
+      "friday": "11:30 - 22:30"
+    },
+    "reviews": [
+      {
+        "id": 1,
+        "restaurantId": 1,
+        "user": { "id": 1, "name": "John Smith" },
+        "rating": 5,
+        "comment": "Amazing food and great atmosphere!",
+        "createdAt": "2026-02-10T14:30:00.000Z"
+      },
+      {
+        "id": 2,
+        "restaurantId": 1,
+        "user": { "id": 2, "name": "Sarah Johnson" },
+        "rating": 2,
+        "comment": "Really enjoyed the meal.",
+        "createdAt": "2026-02-11T18:15:00.000Z"
+      },
+      {
+        "id": 7,
+        "restaurantId": 1,
+        "user": { "id": 7, "name": "Michael Lee" },
+        "rating": 5,
+        "comment": "Broth was incredibly rich. Will come again!",
+        "createdAt": "2026-02-12T12:00:00.000Z"
+      }
+    ]
+  },
+
+  {
+    "id": 2,
+    "name": "Casa del Forno",
+    "imageUrl": "src/assets/2.png",
+    "cuisine": "Italian",
+    "priceRange": "$$",
+    "description": "Cozy trattoria serving classic pasta and wine.",
+    "location": {
+      "address": "Via del Corso 58",
+      "neighborhood": "Rome"
+    },
+    "hours": {
+      "monday": "12:00 - 23:00",
+      "friday": "12:00 - 23:30",
+      "saturday": "12:00 - 23:30"
+    },
+    "reviews": [
+      {
+        "id": 3,
+        "restaurantId": 2,
+        "user": { "id": 3, "name": "Alice" },
+        "rating": 5,
+        "comment": "Best carbonara I've had!",
+        "createdAt": "2026-02-09T19:10:00.000Z"
+      },
+      {
+        "id": 8,
+        "restaurantId": 2,
+        "user": { "id": 8, "name": "Marco" },
+        "rating": 4,
+        "comment": "Very cozy place and friendly staff.",
+        "createdAt": "2026-02-10T20:25:00.000Z"
+      },
+      {
+        "id": 9,
+        "restaurantId": 2,
+        "user": { "id": 9, "name": "Laura" },
+        "rating": 5,
+        "comment": "Loved the tiramisu!",
+        "createdAt": "2026-02-12T10:45:00.000Z"
+      }
+    ]
+  },
+
+  {
+    "id": 3,
+    "name": "Blue Olive",
+    "imageUrl": "src/assets/3.png",
+    "cuisine": "Greek",
+    "priceRange": "$$",
+    "description": "Traditional Mediterranean dishes with fresh seafood.",
+    "location": {
+      "address": "Oia 847",
+      "neighborhood": "Santorini"
+    },
+    "hours": {
+      "tuesday": "13:00 - 23:00",
+      "wednesday": "13:00 - 23:00"
+    },
+    "reviews": [
+      {
+        "id": 4,
+        "restaurantId": 3,
+        "user": { "id": 4, "name": "Maria" },
+        "rating": 5,
+        "comment": "Fantastic view and delicious food!",
+        "createdAt": "2026-02-08T16:40:00.000Z"
+      },
+      {
+        "id": 10,
+        "restaurantId": 3,
+        "user": { "id": 10, "name": "Alex" },
+        "rating": 4,
+        "comment": "Loved the seafood platter.",
+        "createdAt": "2026-02-09T18:00:00.000Z"
+      }
+    ]
+  },
+
+  {
+    "id": 4,
+    "name": "Fire & Sangria",
+    "imageUrl": "src/assets/4.png",
+    "cuisine": "Spanish",
+    "priceRange": "$$",
+    "description": "Lively tapas bar with great sangria.",
+    "location": {
+      "address": "Blai 28",
+      "neighborhood": "Barcelona"
+    },
+    "hours": {
+      "thursday": "13:00 - 23:30",
+      "friday": "13:00 - 23:30"
+    },
+    "reviews": [
+      {
+        "id": 5,
+        "restaurantId": 4,
+        "user": { "id": 5, "name": "Carlos" },
+        "rating": 4,
+        "comment": "Great atmosphere and tapas!",
+        "createdAt": "2026-02-07T20:05:00.000Z"
+      },
+      {
+        "id": 11,
+        "restaurantId": 4,
+        "user": { "id": 11, "name": "Elena" },
+        "rating": 5,
+        "comment": "Best sangria in town!",
+        "createdAt": "2026-02-11T21:10:00.000Z"
+      }
+    ]
+  },
+
+  {
+    "id": 5,
+    "name": "Spice Lotus",
+    "imageUrl": "src/assets/5.png",
+    "cuisine": "Asian Fusion",
+    "priceRange": "$$",
+    "description": "Bold spicy flavors and fresh stir fry dishes.",
+    "location": {
+      "adress": "Sukhumvit 21",
+      "neighborhood": "Bangkok"
+    },
+    "hours": {
+      "monday": "11:30 - 22:30",
+      "sunday": "11:30 - 22:30"
+    },
+    "reviews": [
+      {
+        "id": 6,
+        "restaurantId": 5,
+        "user": { "id": 6, "name": "Nina" },
+        "rating": 5,
+        "comment": "Absolutely loved the spice levels!",
+        "createdAt": "2026-02-06T12:00:00.000Z"
+      },
+      {
+        "id": 12,
+        "restaurantId": 5,
+        "user": { "id": 12, "name": "Arun" },
+        "rating": 4,
+        "comment": "Very flavorful dishes.",
+        "createdAt": "2026-02-09T13:15:00.000Z"
+      }
+    ]
+  }
+]
