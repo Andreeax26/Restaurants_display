@@ -1,3 +1,4 @@
 export const Routes = {
-  restaurantDetails: (id: number) => `/restaurant_details/${id}`,
-};
+  home: () => "/",
+  restaurantDetails: (id: number | string) => `/restaurant_details/${id}`,
+} as const;
