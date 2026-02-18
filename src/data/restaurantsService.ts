@@ -1,11 +1,27 @@
 import type { Restaurant, Review } from "../models/SharedModels";
 import { API_ROUTES } from "../../backend/data/apiRoutes";
 
+export class HttpError extends Error {
+  status: number;
+
+  constructor(status: number, message: string) {
+    super(message);
+    this.status = status;
+  }
+}
+
 const fetchJson = async <ResponseData>(
   endpointUrl: string,
   requestInit?: RequestInit
 ): Promise<ResponseData | null> => {
-  const response = await fetch(endpointUrl, requestInit);
+  let response: Response;
+
+  try {
+    response = await fetch(endpointUrl, requestInit);
+  } catch {
+    // Network error (server down, CORS, offline, etc.)
+    throw new HttpError(0, "Network error");
+  }
 
   if (response.status === 404) {
     return null;
@@ -29,7 +45,7 @@ const fetchJson = async <ResponseData>(
       // ignore JSON parsing errors for the error body
     }
 
-    throw new Error(errorMessage);
+    throw new HttpError(response.status, errorMessage);
   }
 
   return (await response.json()) as ResponseData;
@@ -41,7 +57,7 @@ export const getRestaurants = async (): Promise<Restaurant[]> => {
 };
 
 export const getRestaurantById = async (
-  restaurantId: number
+  restaurantId: string
 ): Promise<Restaurant | null> => {
   const restaurant = await fetchJson<Restaurant>(
     API_ROUTES.restaurantById(restaurantId)
@@ -50,7 +66,7 @@ export const getRestaurantById = async (
 };
 
 export const getReviewsByRestaurantId = async (
-  restaurantId: number
+  restaurantId: string
 ): Promise<Review[]> => {
   const reviews = await fetchJson<Review[]>(
     API_ROUTES.restaurantReviews(restaurantId)

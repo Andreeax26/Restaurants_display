@@ -1,5 +1,5 @@
 export type Restaurant = {
-  id: number;
+  id: string;
   name: string;
   imageUrl: string;
   cuisine: string;
@@ -22,10 +22,10 @@ export type Restaurant = {
 };
 
 export type Review = {
-  id: number;
-  restaurantId: number;
+  id: string;
+  restaurantId: string;
   user: {
-    id: number;
+    id: string;
     name: string;
   };
   rating: number;
