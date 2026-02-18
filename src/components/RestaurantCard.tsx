@@ -48,7 +48,13 @@ export const RestaurantCard: React.FC<RestaurantCardProps> = ({
           <span className="text-sm font-medium text-slate-900">
             {avg.toFixed(1)}
           </span>
-          <span className="text-sm text-slate-500">({count} reviews)</span>
+          <span className="text-sm text-slate-500">
+            (
+            {count === 0
+              ? "No reviews"
+              : `${count} ${count === 1 ? "review" : "reviews"}`}
+            )
+          </span>
         </div>
 
         <div className="mt-2 flex items-center gap-2 text-sm text-slate-500">
