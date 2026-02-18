@@ -1,41 +1,59 @@
-import type { Restaurant } from "../models/SharedModels";
+import type { Restaurant, Review } from "../models/SharedModels";
 import { API_ROUTES } from "../../backend/data/apiRoutes";
 
-const fetchJson = async <T>(url: string, init?: RequestInit): Promise<T> => {
-  const res = await fetch(url, init);
+const fetchJson = async <ResponseData>(
+  endpointUrl: string,
+  requestInit?: RequestInit
+): Promise<ResponseData | null> => {
+  const response = await fetch(endpointUrl, requestInit);
 
-  if (res.status === 404) {
-    return null as unknown as T;
+  if (response.status === 404) {
+    return null;
   }
-
-  if (!res.ok) {
-    let message = `Request failed (${res.status})`;
-    try {
-      const body = await res.json();
-      if (body?.error) message = body.error;
-    } catch {
-      // ignore
-    }
-    throw new Error(message);
-  }
-
-  return (await res.json()) as T;
-};
-
-export const getRestaurants = async (): Promise<Restaurant[]> =>
-  fetchJson<Restaurant[]>(API_ROUTES.restaurants());
-
-export const getRestaurantById = async (
-  id: number
-): Promise<Restaurant | null> =>
-  fetchJson<Restaurant | null>(API_ROUTES.restaurantById(id));
-
-export const getReviewsByRestaurantId = async (restaurantId: number) => {
-  const response = await fetch(API_ROUTES.restaurantReviews(restaurantId));
 
   if (!response.ok) {
-    throw new Error("Failed to load reviews");
+    let errorMessage = `Request failed (${response.status})`;
+
+    try {
+      const responseBody: unknown = await response.json();
+
+      if (
+        typeof responseBody === "object" &&
+        responseBody !== null &&
+        "error" in responseBody &&
+        typeof (responseBody as { error?: unknown }).error === "string"
+      ) {
+        errorMessage = (responseBody as { error: string }).error;
+      }
+    } catch {
+      // ignore JSON parsing errors for the error body
+    }
+
+    throw new Error(errorMessage);
   }
 
-  return response.json();
+  return (await response.json()) as ResponseData;
+};
+
+export const getRestaurants = async (): Promise<Restaurant[]> => {
+  const restaurants = await fetchJson<Restaurant[]>(API_ROUTES.restaurants());
+  return restaurants ?? [];
+};
+
+export const getRestaurantById = async (
+  restaurantId: number
+): Promise<Restaurant | null> => {
+  const restaurant = await fetchJson<Restaurant>(
+    API_ROUTES.restaurantById(restaurantId)
+  );
+  return restaurant;
+};
+
+export const getReviewsByRestaurantId = async (
+  restaurantId: number
+): Promise<Review[]> => {
+  const reviews = await fetchJson<Review[]>(
+    API_ROUTES.restaurantReviews(restaurantId)
+  );
+  return reviews ?? [];
 };
