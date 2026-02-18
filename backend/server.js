@@ -39,9 +39,9 @@ expressApplication.get("/restaurants", async (request, response) => {
 });
 
 expressApplication.get("/restaurant/:id", async (request, response) => {
-  const restaurantId = Number(request.params.id);
+  const restaurantId = request.params.id;
 
-  if (Number.isNaN(restaurantId)) {
+  if (!restaurantId) {
     return response.status(400).json({ error: "Invalid restaurant id" });
   }
 
@@ -49,7 +49,7 @@ expressApplication.get("/restaurant/:id", async (request, response) => {
     const restaurantsData = await readRestaurantData();
 
     const foundRestaurant = restaurantsData.find(
-      (restaurantItem) => restaurantItem.id === restaurantId,
+      (restaurantItem) => String(restaurantItem.id) === restaurantId,
     );
 
     if (!foundRestaurant) {
@@ -63,9 +63,9 @@ expressApplication.get("/restaurant/:id", async (request, response) => {
 });
 
 expressApplication.get("/restaurant/:id/reviews", async (request, response) => {
-  const restaurantId = Number(request.params.id);
+  const restaurantId = request.params.id;
 
-  if (Number.isNaN(restaurantId)) {
+  if (!restaurantId) {
     return response.status(400).json({ error: "Invalid restaurant id" });
   }
 
@@ -73,7 +73,7 @@ expressApplication.get("/restaurant/:id/reviews", async (request, response) => {
     const restaurantsData = await readRestaurantData();
 
     const foundRestaurant = restaurantsData.find(
-      (restaurantItem) => restaurantItem.id === restaurantId,
+      (restaurantItem) => String(restaurantItem.id) === restaurantId,
     );
 
     if (!foundRestaurant) {

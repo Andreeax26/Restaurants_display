@@ -1,6 +1,6 @@
 import "tailwindcss";
 import { useEffect, useState } from "react";
-import { getRestaurants } from "../data/restaurantsService";
+import { getRestaurants, HttpError } from "../data/restaurantsService";
 import { RestaurantCard } from "../components/RestaurantCard";
 import type { Restaurant } from "../models/SharedModels";
 
@@ -10,42 +10,36 @@ const RestaurantsListings = () => {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   useEffect(() => {
-    let isCancelled = false;
-
     const loadRestaurants = async (): Promise<void> => {
       try {
         setIsLoading(true);
         setErrorMessage(null);
 
         const restaurantsFromApi = await getRestaurants();
-
-        if (!isCancelled) {
-          setRestaurants(restaurantsFromApi);
-        }
+        setRestaurants(restaurantsFromApi);
       } catch (error) {
-        if (!isCancelled) {
-          if (error instanceof Error && error.message === "Failed to fetch") {
-            setErrorMessage("Serverul nu poate fi accesat.");
+        if (error instanceof HttpError) {
+          if (error.status === 0) {
+            setErrorMessage("The server cannot be reached.");
             return;
           }
 
-          if (error instanceof Error) {
-            setErrorMessage(error.message);
+          if (error.status === 500) {
+            setErrorMessage("A server error occurred. Please try again.");
             return;
           }
+
+          setErrorMessage(error.message);
+          return;
         }
+
+        setErrorMessage("An unexpected error occurred.");
       } finally {
-        if (!isCancelled) {
-          setIsLoading(false);
-        }
+        setIsLoading(false);
       }
     };
 
     loadRestaurants();
-
-    return () => {
-      isCancelled = true;
-    };
   }, []);
 
   if (isLoading) {
