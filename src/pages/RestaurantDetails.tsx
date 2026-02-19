@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { getRestaurantById, HttpError } from "../data/restaurantsService";
 import type { Restaurant } from "../models/SharedModels";
+import { DetailsAbout } from "../components/DetailsAbout";
 
 const RestaurantDetails = () => {
   const { id } = useParams<{ id: string }>();
@@ -69,6 +70,7 @@ const RestaurantDetails = () => {
     <div>
       <h1>{restaurant.name}</h1>
       <div>details</div>
+      <DetailsAbout restaurant={restaurant} />
     </div>
   );
 };
