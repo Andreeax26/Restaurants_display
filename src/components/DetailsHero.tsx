@@ -37,7 +37,7 @@ export const DetailsHero = ({
             <span>Back to restaurants</span>
           </Link>
 
-          <h1 className="text-3xl font-bold">{name}</h1>
+          <div className="text-3xl font-bold">{name}</div>
 
           <div className="mt-2 flex flex-wrap items-center gap-3 text-sm">
             <span className="rounded-2xl px-4 py-2 bg-[rgba(233,224,224,0.18)] shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-[5.9px] border border-[rgba(233,224,224,0.5)]">

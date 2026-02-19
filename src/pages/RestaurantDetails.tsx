@@ -70,7 +70,6 @@ const RestaurantDetails = () => {
   if (!restaurant) return <div>Restaurant not found</div>;
 
   const { name, imageUrl, cuisine, reviews } = restaurant;
-  console.log("imageUrl:", imageUrl);
 
   const averageRating = getAverageRating(reviews);
   const reviewCount = reviews.length;
