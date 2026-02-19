@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { getRestaurantById, HttpError } from "../data/restaurantsService";
 import type { Restaurant } from "../models/SharedModels";
+import { ReviewCard } from "../components/ReviewCard";
 
 const RestaurantDetails = () => {
   const { id } = useParams<{ id: string }>();
@@ -65,10 +66,19 @@ const RestaurantDetails = () => {
   if (errorMessage) return <div>{errorMessage}</div>;
   if (!restaurant) return <div>Restaurant not found</div>;
 
+  const sortedReviews = [...restaurant.reviews].sort(
+    (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+  );
+
   return (
     <div>
       <h1>{restaurant.name}</h1>
       <div>details</div>
+      <div>
+        {sortedReviews.map((review) => (
+          <ReviewCard key={review.id} review={review} />
+        ))}
+      </div>
     </div>
   );
 };
