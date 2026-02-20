@@ -1,5 +1,5 @@
 import { HiOutlineMoon } from "react-icons/hi2";
-import logo from "../assets/logo.png";
+import logo from "/assets/logo.png";
 import "../styles/tailwind.css";
 import SearchBar from "./SearchBar";
 
