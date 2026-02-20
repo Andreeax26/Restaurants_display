@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { getRestaurantById, HttpError } from "../data/restaurantsService";
 import type { Restaurant } from "../models/SharedModels";
+import { getAverageRating } from "../utils/rating";
+import { DetailsHero } from "../components/DetailsHero";
 
 const RestaurantDetails = () => {
   const { id } = useParams<{ id: string }>();
@@ -52,7 +54,9 @@ const RestaurantDetails = () => {
           return;
         }
 
-        setErrorMessage("A apărut o eroare neașteptată.");
+        setErrorMessage(
+          "An unexpected error occurred. Please try again later."
+        );
       } finally {
         setIsLoading(false);
       }
@@ -65,11 +69,19 @@ const RestaurantDetails = () => {
   if (errorMessage) return <div>{errorMessage}</div>;
   if (!restaurant) return <div>Restaurant not found</div>;
 
+  const { name, imageUrl, cuisine, reviews } = restaurant;
+
+  const averageRating = getAverageRating(reviews);
+  const reviewCount = reviews.length;
+
   return (
-    <div>
-      <h1>{restaurant.name}</h1>
-      <div>details</div>
-    </div>
+    <DetailsHero
+      imageUrl={imageUrl}
+      name={name}
+      cuisine={cuisine}
+      averageRating={averageRating}
+      reviewCount={reviewCount}
+    />
   );
 };
 
