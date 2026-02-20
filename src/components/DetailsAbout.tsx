@@ -22,13 +22,16 @@ export const DetailsAbout = ({ restaurant }: { restaurant: Restaurant }) => {
         <div>
           <p className="text-gray-700">
             {previewText || "No description available."}
+
             {isLong && (
-              <span
-                onClick={() => setExpanded(!expanded)}
-                className="ml-1 text-orange-500 font-medium cursor-pointer hover:text-orange-600"
+              <button
+                type="button"
+                onClick={() => setExpanded((prev) => !prev)}
+                aria-expanded={expanded}
+                className="ml-1 text-orange-500 font-medium hover:text-orange-600"
               >
                 {expanded ? " see less" : " see more"}
-              </span>
+              </button>
             )}
           </p>
         </div>
