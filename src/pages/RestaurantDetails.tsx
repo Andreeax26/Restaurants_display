@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { getRestaurantById, HttpError } from "../data/restaurantsService";
 import type { Restaurant } from "../models/SharedModels";
+import { DetailsAbout } from "../components/DetailsAbout";
 import { getAverageRating } from "../utils/rating";
 import { DetailsHero } from "../components/DetailsHero";
 
@@ -75,13 +76,16 @@ const RestaurantDetails = () => {
   const reviewCount = reviews.length;
 
   return (
-    <DetailsHero
-      imageUrl={imageUrl}
-      name={name}
-      cuisine={cuisine}
-      averageRating={averageRating}
-      reviewCount={reviewCount}
-    />
+    <div>
+      <DetailsHero
+        imageUrl={imageUrl}
+        name={name}
+        cuisine={cuisine}
+        averageRating={averageRating}
+        reviewCount={reviewCount}
+      />
+      <DetailsAbout restaurant={restaurant} />
+    </div>
   );
 };
 
