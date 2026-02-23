@@ -2,7 +2,7 @@
   {
     "id": 1,
     "name": "Tokyo Ramen House",
-    "imageUrl": "src/assets/1.png",
+    "imageUrl": "/assets/1.png",
     "cuisine": "Japanese",
     "priceRange": "$$",
     "description": "Authentic ramen with rich broth and handmade noodles.",
@@ -48,7 +48,7 @@
   {
     "id": 2,
     "name": "Casa del Forno",
-    "imageUrl": "src/assets/2.png",
+    "imageUrl": "/assets/2.png",
     "cuisine": "Italian",
     "priceRange": "$$",
     "description": "Cozy trattoria serving classic pasta and wine.",
@@ -92,7 +92,7 @@
   {
     "id": 3,
     "name": "Blue Olive",
-    "imageUrl": "src/assets/3.png",
+    "imageUrl": "/assets/3.png",
     "cuisine": "Greek",
     "priceRange": "$$",
     "description": "Traditional Mediterranean dishes with fresh seafood.",
@@ -127,7 +127,7 @@
   {
     "id": 4,
     "name": "Fire & Sangria",
-    "imageUrl": "src/assets/4.png",
+    "imageUrl": "/assets/4.png",
     "cuisine": "Spanish",
     "priceRange": "$$",
     "description": "Lively tapas bar with great sangria.",
@@ -162,7 +162,7 @@
   {
     "id": 5,
     "name": "Spice Lotus",
-    "imageUrl": "src/assets/5.png",
+    "imageUrl": "/assets/5.png",
     "cuisine": "Asian Fusion",
     "priceRange": "$$",
     "description": "Bold spicy flavors and fresh stir fry dishes.",

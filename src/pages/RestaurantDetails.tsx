@@ -3,6 +3,9 @@ import { useParams } from "react-router-dom";
 import { getRestaurantById, HttpError } from "../data/restaurantsService";
 import type { Restaurant } from "../models/SharedModels";
 import { ReviewCard } from "../components/ReviewCard";
+import { DetailsAbout } from "../components/DetailsAbout";
+import { getAverageRating } from "../utils/rating";
+import { DetailsHero } from "../components/DetailsHero";
 
 const RestaurantDetails = () => {
   const { id } = useParams<{ id: string }>();
@@ -53,7 +56,9 @@ const RestaurantDetails = () => {
           return;
         }
 
-        setErrorMessage("A apărut o eroare neașteptată.");
+        setErrorMessage(
+          "An unexpected error occurred. Please try again later."
+        );
       } finally {
         setIsLoading(false);
       }
@@ -70,10 +75,21 @@ const RestaurantDetails = () => {
     (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
   );
 
+  const { name, imageUrl, cuisine, reviews } = restaurant;
+
+  const averageRating = getAverageRating(reviews);
+  const reviewCount = reviews.length;
+
   return (
     <div>
-      <h1>{restaurant.name}</h1>
-      <div>details</div>
+      <DetailsHero
+        imageUrl={imageUrl}
+        name={name}
+        cuisine={cuisine}
+        averageRating={averageRating}
+        reviewCount={reviewCount}
+      />
+      <DetailsAbout restaurant={restaurant} />
       <div>
         {sortedReviews.map((review) => (
           <ReviewCard key={review.id} review={review} />
