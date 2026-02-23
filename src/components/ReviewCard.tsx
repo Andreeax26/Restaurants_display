@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { StarRating } from "./StarRating";
 import type { Review } from "../models/SharedModels";
+import { Avatar } from "./ReviewAvatar";
 
 export const ReviewCard = ({ review }: { review: Review }) => {
   const { user, rating, comment, createdAt } = review;
@@ -13,9 +14,7 @@ export const ReviewCard = ({ review }: { review: Review }) => {
       <div className="p-5 md:p-6">
         <div className="flex gap-4">
           <div className="shrink-0">
-            <div className="h-10 w-10 rounded-full bg-orange-100 flex items-center justify-center">
-              AV
-            </div>
+            <Avatar name={user.name} />
           </div>
 
           <div className="flex-1 min-w-0">
