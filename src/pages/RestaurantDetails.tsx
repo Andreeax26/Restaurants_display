@@ -4,6 +4,7 @@ import { getRestaurantById, HttpError } from "../data/restaurantsService";
 import type { Restaurant } from "../models/SharedModels";
 import { getAverageRating } from "../utils/rating";
 import { DetailsHero } from "../components/DetailsHero";
+import { ReviewForm } from "../components/ReviewForm";
 
 const RestaurantDetails = () => {
   const { id } = useParams<{ id: string }>();
@@ -75,13 +76,16 @@ const RestaurantDetails = () => {
   const reviewCount = reviews.length;
 
   return (
-    <DetailsHero
-      imageUrl={imageUrl}
-      name={name}
-      cuisine={cuisine}
-      averageRating={averageRating}
-      reviewCount={reviewCount}
-    />
+    <>
+      <DetailsHero
+        imageUrl={imageUrl}
+        name={name}
+        cuisine={cuisine}
+        averageRating={averageRating}
+        reviewCount={reviewCount}
+      />
+      <ReviewForm />
+    </>
   );
 };
 
