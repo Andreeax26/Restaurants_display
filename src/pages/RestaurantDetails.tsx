@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { getRestaurantById, HttpError } from "../data/restaurantsService";
 import type { Restaurant } from "../models/SharedModels";
+import { ReviewCard } from "../components/ReviewCard";
 import { DetailsAbout } from "../components/DetailsAbout";
 import { getAverageRating } from "../utils/rating";
 import { DetailsHero } from "../components/DetailsHero";
@@ -70,6 +71,10 @@ const RestaurantDetails = () => {
   if (errorMessage) return <div>{errorMessage}</div>;
   if (!restaurant) return <div>Restaurant not found</div>;
 
+  const sortedReviews = [...restaurant.reviews].sort(
+    (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+  );
+
   const { name, imageUrl, cuisine, reviews } = restaurant;
 
   const averageRating = getAverageRating(reviews);
@@ -85,6 +90,11 @@ const RestaurantDetails = () => {
         reviewCount={reviewCount}
       />
       <DetailsAbout restaurant={restaurant} />
+      <div>
+        {sortedReviews.map((review) => (
+          <ReviewCard key={review.id} review={review} />
+        ))}
+      </div>
     </div>
   );
 };
