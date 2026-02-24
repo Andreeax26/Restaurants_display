@@ -2,11 +2,11 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { getRestaurantById, HttpError } from "../data/restaurantsService";
 import type { Restaurant } from "../models/SharedModels";
-import { ReviewCard } from "../components/ReviewCard";
 import { DetailsAbout } from "../components/DetailsAbout";
 import { getAverageRating } from "../utils/rating";
 import { DetailsHero } from "../components/DetailsHero";
 import { ReviewForm } from "../components/ReviewForm";
+import { ReviewsList } from "../components/ReviewsList";
 
 const RestaurantDetails = () => {
   const { id } = useParams<{ id: string }>();
@@ -72,17 +72,13 @@ const RestaurantDetails = () => {
   if (errorMessage) return <div>{errorMessage}</div>;
   if (!restaurant) return <div>Restaurant not found</div>;
 
-  const sortedReviews = [...restaurant.reviews].sort(
-    (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
-  );
-
   const { name, imageUrl, cuisine, reviews } = restaurant;
 
   const averageRating = getAverageRating(reviews);
   const reviewCount = reviews.length;
 
   return (
-    <div>
+    <>
       <DetailsHero
         imageUrl={imageUrl}
         name={name}
@@ -90,14 +86,23 @@ const RestaurantDetails = () => {
         averageRating={averageRating}
         reviewCount={reviewCount}
       />
-      <DetailsAbout restaurant={restaurant} />
-      <div>
-        {sortedReviews.map((review) => (
-          <ReviewCard key={review.id} review={review} />
-        ))}
-      </div>
-      <ReviewForm />
-    </div>
+
+      <main className="mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="py-10 lg:py-16 grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-12">
+          <section className="lg:col-span-2 order-1">
+            <DetailsAbout restaurant={restaurant} />
+          </section>
+
+          <section className="lg:col-span-1 order-2 lg:sticky lg:top-10 self-start">
+            <ReviewForm />
+          </section>
+
+          <section className="lg:col-span-2 order-3">
+            <ReviewsList reviews={reviews} />
+          </section>
+        </div>
+      </main>
+    </>
   );
 };
 
