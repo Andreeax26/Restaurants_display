@@ -1,71 +1,69 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { Star } from "lucide-react";
 
-export const ReviewForm = () => {
-  const MAX_REVIEW_LENGTH = 500;
+const MAX_REVIEW_LENGTH = 500;
 
+type Errors = {
+  name?: string;
+  rating?: string;
+  review?: string;
+};
+
+const ReviewForm = () => {
   const [name, setName] = useState("");
   const [rating, setRating] = useState(0);
   const [review, setReview] = useState("");
 
-  const [nameError, setNameError] = useState("");
-  const [ratingError, setRatingError] = useState("");
-  const [reviewError, setReviewError] = useState("");
+  const [submitted, setSubmitted] = useState(false);
 
   const [showSuccess, setShowSuccess] = useState(false);
 
-  const validate = () => {
-    let ok = true;
+  const errors: Errors = useMemo(() => {
+    const e: Errors = {};
+    if (!name.trim()) e.name = "Name is required";
+    if (rating <= 0) e.rating = "Please select a rating";
+    if (!review.trim()) e.review = "Please write a few words";
+    return e;
+  }, [name, rating, review]);
 
-    setNameError("");
-    setRatingError("");
-    setReviewError("");
-
-    if (!name.trim()) {
-      setNameError("Name is required");
-      ok = false;
-    }
-
-    if (rating === 0) {
-      setRatingError("Please select a rating");
-      ok = false;
-    }
-
-    if (!review.trim()) {
-      setReviewError("Please write a few words");
-      ok = false;
-    }
-
-    return ok;
-  };
+  const hasErrors = Object.keys(errors).length > 0;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    setSubmitted(true);
 
-    const isValid = validate();
-    if (!isValid) return;
+    if (hasErrors) return;
 
     setName("");
     setRating(0);
     setReview("");
 
-    setShowSuccess(true);
+    setSubmitted(false);
 
+    setShowSuccess(true);
     setTimeout(() => setShowSuccess(false), 4000);
   };
+
+  const nameErr = submitted ? errors.name : "";
+  const ratingErr = submitted ? errors.rating : "";
+  const reviewErr = submitted ? errors.review : "";
 
   return (
     <section className="mt-10 mb-14 px-4">
       <div className="mx-auto max-w-md rounded-2xl border border-gray-200 bg-[#fbf7f3] p-6 shadow-sm">
         <h2 className="text-xl font-semibold text-gray-900">Write a Review</h2>
 
-        {showSuccess && (
-          <div className="mt-4 rounded-md border border-green-200 bg-green-50 px-4 py-2 text-sm text-green-800">
-            Thank you! Your review has been submitted.
-          </div>
-        )}
+        <p
+          className={`text-sm transition-opacity ${
+            showSuccess
+              ? "text-green-700 opacity-100"
+              : "text-transparent opacity-0"
+          }`}
+        >
+          Thank you! Your review has been submitted.
+        </p>
 
-        <form onSubmit={handleSubmit} className="mt-6 space-y-5">
+        <form onSubmit={handleSubmit} className="mt-3">
           <div>
             <label
               htmlFor="name"
@@ -77,18 +75,14 @@ export const ReviewForm = () => {
               id="name"
               type="text"
               value={name}
-              onChange={(e) => {
-                setName(e.target.value);
-                if (nameError) setNameError("");
-              }}
+              onChange={(e) => setName(e.target.value)}
               placeholder="Enter your name"
               className={`w-full rounded-md border bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400 ${
-                nameError ? "border-red-500" : "border-gray-300"
+                nameErr ? "border-red-500" : "border-gray-300"
               }`}
             />
-            {nameError && (
-              <p className="mt-1 text-sm text-red-600">{nameError}</p>
-            )}
+
+            <p className="mt-1 min-h-[20px] text-sm text-red-600">{nameErr}</p>
           </div>
 
           <div>
@@ -101,10 +95,7 @@ export const ReviewForm = () => {
                 <button
                   key={value}
                   type="button"
-                  onClick={() => {
-                    setRating(value);
-                    if (ratingError) setRatingError("");
-                  }}
+                  onClick={() => setRating(value)}
                   className="rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500"
                   aria-label={`${value} star`}
                 >
@@ -120,9 +111,9 @@ export const ReviewForm = () => {
               ))}
             </div>
 
-            {ratingError && (
-              <p className="mt-1 text-sm text-red-600">{ratingError}</p>
-            )}
+            <p className="mt-1 min-h-[20px] text-sm text-red-600">
+              {ratingErr}
+            </p>
           </div>
 
           <div>
@@ -138,23 +129,15 @@ export const ReviewForm = () => {
               rows={4}
               value={review}
               maxLength={MAX_REVIEW_LENGTH}
-              onChange={(e) => {
-                setReview(e.target.value);
-                if (reviewError) setReviewError("");
-              }}
+              onChange={(e) => setReview(e.target.value)}
               placeholder="Share your experience at this restaurant..."
               className={`w-full rounded-md border bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400 resize-none ${
-                reviewError ? "border-red-500" : "border-gray-300"
+                reviewErr ? "border-red-500" : "border-gray-300"
               }`}
             />
 
             <div className="mt-1 flex justify-between">
-              {reviewError ? (
-                <p className="text-sm text-red-600">{reviewError}</p>
-              ) : (
-                <span />
-              )}
-
+              <p className="min-h-[20px] text-sm text-red-600">{reviewErr}</p>
               <span className="text-xs text-gray-500">
                 {review.length} / {MAX_REVIEW_LENGTH}
               </span>
