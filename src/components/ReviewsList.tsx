@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import { ReviewCard } from "./ReviewCard";
 import type { Review } from "../models/SharedModels";
 
@@ -6,9 +7,12 @@ type ReviewsListProps = {
 };
 
 export const ReviewsList = ({ reviews }: ReviewsListProps) => {
-  const sortedReviews = [...reviews].sort(
-    (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
-  );
+  const sortedReviews = useMemo(() => {
+    return [...reviews].sort(
+      (a, b) =>
+        new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+    );
+  }, [reviews]);
 
   const reviewCount = reviews.length;
 
@@ -16,7 +20,10 @@ export const ReviewsList = ({ reviews }: ReviewsListProps) => {
     <section className="mt-10 mb-12 px-4 md:px-0">
       <div className="mb-6 flex items-center justify-between">
         <div className="text-2xl font-bold">
-          Reviews <span>({reviewCount})</span>
+          Reviews{" "}
+          <span aria-label={`Total number of reviews: ${reviewCount}`}>
+            ({reviewCount})
+          </span>
         </div>
       </div>
 
