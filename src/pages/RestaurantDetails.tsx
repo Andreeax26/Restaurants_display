@@ -5,6 +5,7 @@ import type { Restaurant } from "../models/SharedModels";
 import { DetailsAbout } from "../components/DetailsAbout";
 import { getAverageRating } from "../utils/rating";
 import { DetailsHero } from "../components/DetailsHero";
+import ReviewForm from "../components/ReviewForm";
 import { ReviewsList } from "../components/ReviewsList";
 
 const RestaurantDetails = () => {
@@ -93,9 +94,7 @@ const RestaurantDetails = () => {
           </section>
 
           <section className="lg:col-span-1 order-2 lg:sticky lg:top-10 self-start">
-            <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
-              <p className="text-xl font-semibold">Write a Review</p>
-            </div>
+            <ReviewForm />
           </section>
 
           <section className="lg:col-span-2 order-3">
