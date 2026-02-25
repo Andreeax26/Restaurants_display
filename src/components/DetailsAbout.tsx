@@ -15,7 +15,7 @@ export const DetailsAbout = ({ restaurant }: { restaurant: Restaurant }) => {
       : description;
 
   return (
-    <div className="bg-white rounded-xl shadow-md overflow-hidden border border-gray-200">
+    <div className="bg-[#fbf7f3] rounded-xl shadow-md overflow-hidden border border-gray-200">
       <div className="p-6 space-y-6">
         <div className="text-xl md:text-2xl font-bold text-gray-800">About</div>
 

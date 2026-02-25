@@ -18,7 +18,7 @@ export const RestaurantCard: React.FC<RestaurantCardProps> = ({
   return (
     <Link
       to={Routes.restaurantDetails(id)}
-      className="group block overflow-hidden rounded-2xl border border-black/5 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+      className="group block overflow-hidden rounded-2xl border border-black/5 bg-[#fbf7f3] shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
     >
       <div className="aspect-[4/3] w-full overflow-hidden bg-black/5">
         <img

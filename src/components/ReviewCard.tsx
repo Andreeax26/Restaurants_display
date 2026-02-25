@@ -10,7 +10,7 @@ export const ReviewCard = ({ review }: { review: Review }) => {
   const isLong = comment.trim().length > 120;
 
   return (
-    <div className="mb-8 bg-white rounded-xl shadow-sm border border-gray-200">
+    <div className="mb-8 bg-[#fbf7f3] rounded-xl shadow-sm border border-gray-200">
       <div className="p-5 md:p-6">
         <div className="flex gap-4">
           <div className="shrink-0">
