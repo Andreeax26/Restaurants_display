@@ -72,6 +72,28 @@
         "rating": 5,
         "comment": "Amazing!",
         "createdAt": "2026-02-26T20:07:23.297Z"
+      },
+      {
+        "id": 1772137541209,
+        "restaurantId": 1,
+        "user": {
+          "id": 1772137541209,
+          "name": "andreea"
+        },
+        "rating": 3,
+        "comment": "nice",
+        "createdAt": "2026-02-26T20:25:41.209Z"
+      },
+      {
+        "id": 1772138052782,
+        "restaurantId": 1,
+        "user": {
+          "id": 1772138052782,
+          "name": "John"
+        },
+        "rating": 5,
+        "comment": "Amazing!",
+        "createdAt": "2026-02-26T20:34:12.782Z"
       }
     ]
   },

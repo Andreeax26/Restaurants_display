@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Star } from "lucide-react";
+import type { Review } from "../models/SharedModels";
 
 const MAX_REVIEW_LENGTH = 500;
 
@@ -26,9 +27,10 @@ type ReviewFormSubmissionState = {
 
 type ReviewFormProps = {
   restaurantId: string;
+  onReviewCreated: (review: Review) => void;
 };
 
-const ReviewForm = ({ restaurantId }: ReviewFormProps) => {
+const ReviewForm = ({ restaurantId, onReviewCreated }: ReviewFormProps) => {
   const [reviewFormValues, setReviewFormValues] = useState<ReviewFormValues>({
     name: "",
     rating: 0,
@@ -101,6 +103,9 @@ const ReviewForm = ({ restaurantId }: ReviewFormProps) => {
 
         throw new Error(messageFromServer ?? "Failed to submit review");
       }
+
+      const createdReview = await response.json();
+      onReviewCreated(createdReview);
 
       setReviewFormValues({ name: "", rating: 0, review: "" });
 
