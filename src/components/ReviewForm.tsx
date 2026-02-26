@@ -132,6 +132,11 @@ const ReviewForm = () => {
               <p className="min-h-[20px] text-sm text-red-600">
                 {submitted && errors.review}
               </p>
+              {review.length === MAX_REVIEW_LENGTH && (
+                <p className="text-sm text-yellow-600">
+                  Maximum length reached!
+                </p>
+              )}
               <p className="text-xs text-gray-500">
                 {review.length} / {MAX_REVIEW_LENGTH}
               </p>
