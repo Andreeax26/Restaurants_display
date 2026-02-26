@@ -97,7 +97,7 @@ const RestaurantDetails = () => {
         <div className="py-10 lg:py-16 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-8">
           <div className="space-y-10">
             <DetailsAbout restaurant={restaurant} />
-            <div className="lg:hidden">
+            <div className="lg:hidden mx-auto w-full max-w-md">
               <ReviewForm
                 restaurantId={restaurant.id}
                 onReviewCreated={handleReviewCreated}
@@ -107,7 +107,7 @@ const RestaurantDetails = () => {
             <ReviewsList reviews={reviews} />
           </div>
 
-          <div className="lg:col-span-1 lg:sticky lg:top-10 justify-self-center w-full max-w-md">
+          <div className="hidden lg:block lg:col-span-1 lg:sticky lg:top-10 justify-self-center w-full max-w-md">
             <ReviewForm
               restaurantId={restaurant.id}
               onReviewCreated={handleReviewCreated}
