@@ -116,15 +116,20 @@ expressApplication.post(
 
       const createdReview = {
         id: Date.now(),
-        name: String(request.body?.name ?? "").trim(),
+        restaurantId: Number(restaurantId),
+        user: {
+          id: Date.now(),
+          name: String(request.body?.name ?? "").trim(),
+        },
         rating: Number(request.body?.rating),
-        review: String(request.body?.review ?? "").trim(),
+        comment: String(request.body?.review ?? "").trim(),
         createdAt: new Date().toISOString(),
       };
 
       if (
-        !createdReview.name ||
-        !createdReview.review ||
+        !createdReview.user.name ||
+        !createdReview.comment ||
+        !Number.isFinite(createdReview.rating) ||
         createdReview.rating < 1 ||
         createdReview.rating > 5
       ) {

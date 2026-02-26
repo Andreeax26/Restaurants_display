@@ -52,18 +52,26 @@
         "createdAt": "2026-02-12T12:00:00.000Z"
       },
       {
-        "id": 1772114188092,
-        "name": "andreea",
-        "rating": 3,
-        "review": "bun",
-        "createdAt": "2026-02-26T13:56:28.092Z"
+        "id": 1772136413616,
+        "restaurantId": 1,
+        "user": {
+          "id": 1772136413616,
+          "name": "andreea"
+        },
+        "rating": 2,
+        "comment": "good",
+        "createdAt": "2026-02-26T20:06:53.616Z"
       },
       {
-        "id": 1772115406633,
-        "name": "andreea",
-        "rating": 3,
-        "review": "GOOD!!",
-        "createdAt": "2026-02-26T14:16:46.633Z"
+        "id": 1772136443297,
+        "restaurantId": 1,
+        "user": {
+          "id": 1772136443297,
+          "name": "Tom"
+        },
+        "rating": 5,
+        "comment": "Amazing!",
+        "createdAt": "2026-02-26T20:07:23.297Z"
       }
     ]
   },
