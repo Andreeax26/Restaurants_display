@@ -38,7 +38,7 @@ const ReviewForm = () => {
 
   return (
     <section className="px-4">
-      <div className="max-w-md rounded-2xl border border-gray-200 bg-[#fbf7f3] p-6 shadow-sm">
+      <div className="max-w-md rounded-2xl border border-gray-200 bg-cards p-6 shadow-sm">
         <h2 className="text-xl font-semibold text-gray-900">Write a Review</h2>
 
         <p
