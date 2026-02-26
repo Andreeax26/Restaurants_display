@@ -87,19 +87,20 @@ const RestaurantDetails = () => {
         reviewCount={reviewCount}
       />
 
-      <main className="mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="py-10 lg:py-16 grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-12">
-          <section className="lg:col-span-2 order-1">
+      <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="py-10 lg:py-16 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-8">
+          <div className="space-y-10">
             <DetailsAbout restaurant={restaurant} />
-          </section>
+            <div className="lg:hidden">
+              <ReviewForm />
+            </div>
 
-          <section className="lg:col-span-1 order-2 lg:sticky lg:top-10 self-start">
-            <ReviewForm />
-          </section>
-
-          <section className="lg:col-span-2 order-3">
             <ReviewsList reviews={reviews} />
-          </section>
+          </div>
+
+          <div className="lg:col-span-1 lg:sticky lg:top-10 justify-self-center w-full max-w-md">
+            <ReviewForm />
+          </div>
         </div>
       </main>
     </>
