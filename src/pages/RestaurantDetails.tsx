@@ -94,7 +94,7 @@ const RestaurantDetails = () => {
           </section>
 
           <section className="lg:col-span-1 order-2 lg:sticky lg:top-10 self-start">
-            <ReviewForm />
+            <ReviewForm restaurantId={restaurant.id} />
           </section>
 
           <section className="lg:col-span-2 order-3">

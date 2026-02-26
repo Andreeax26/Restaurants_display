@@ -90,6 +90,67 @@ expressApplication.get("/restaurant/:id/reviews", async (request, response) => {
   }
 });
 
+const writeRestaurantData = async (restaurantsData) => {
+  await fileSystemPromises.writeFile(
+    restaurantDataFilePath,
+    JSON.stringify(restaurantsData, null, 2),
+    "utf-8",
+  );
+};
+
+expressApplication.post(
+  "/restaurant/:id/reviews",
+  async (request, response) => {
+    const restaurantId = request.params.id;
+
+    try {
+      const restaurantsData = await readRestaurantData();
+
+      const restaurantIndex = restaurantsData.findIndex(
+        (restaurantItem) => String(restaurantItem.id) === String(restaurantId),
+      );
+
+      if (restaurantIndex === -1) {
+        return response.status(404).json({ error: "Restaurant not found" });
+      }
+
+      const createdReview = {
+        id: Date.now(),
+        name: String(request.body?.name ?? "").trim(),
+        rating: Number(request.body?.rating),
+        review: String(request.body?.review ?? "").trim(),
+        createdAt: new Date().toISOString(),
+      };
+
+      if (
+        !createdReview.name ||
+        !createdReview.review ||
+        createdReview.rating < 1 ||
+        createdReview.rating > 5
+      ) {
+        return response.status(400).json({ error: "Invalid review data" });
+      }
+
+      const existingReviews = Array.isArray(
+        restaurantsData[restaurantIndex].reviews,
+      )
+        ? restaurantsData[restaurantIndex].reviews
+        : [];
+
+      restaurantsData[restaurantIndex].reviews = [
+        ...existingReviews,
+        createdReview,
+      ];
+
+      await writeRestaurantData(restaurantsData);
+
+      return response.status(201).json(createdReview);
+    } catch {
+      return response.status(500).json({ error: "Failed to save review" });
+    }
+  },
+);
+
 expressApplication.listen(serverPort, () => {
   console.log(`Backend running on http://localhost:${serverPort}`);
 });
