@@ -25,7 +25,7 @@ type ReviewFormSubmissionState = {
 };
 
 type ReviewFormProps = {
-  restaurantId: number;
+  restaurantId: string;
 };
 
 const ReviewForm = ({ restaurantId }: ReviewFormProps) => {
@@ -137,8 +137,8 @@ const ReviewForm = ({ restaurantId }: ReviewFormProps) => {
   };
 
   return (
-    <section className="mt-10 mb-14 px-4">
-      <div className="mx-auto max-w-md rounded-2xl border border-gray-200 bg-[#fbf7f3] p-6 shadow-sm">
+    <section className="px-4">
+      <div className="max-w-md rounded-2xl border border-gray-200 bg-cards p-6 shadow-sm">
         <h2 className="text-xl font-semibold text-gray-900">Write a Review</h2>
 
         <p
@@ -248,7 +248,7 @@ const ReviewForm = ({ restaurantId }: ReviewFormProps) => {
                 }))
               }
               placeholder="Share your experience at this restaurant..."
-              className={`w-full rounded-md border bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400 resize-none ${
+              className={`w-full rounded-md border bg-white px-3 py-2 text-sm  overflow-hidden focus:outline-none focus:border-orange-500 ${
                 reviewFormSubmissionState.hasAttemptedSubmit &&
                 validationErrors.review
                   ? "border-red-500"
