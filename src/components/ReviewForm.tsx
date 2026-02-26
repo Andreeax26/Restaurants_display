@@ -42,7 +42,7 @@ const ReviewForm = () => {
         <h2 className="text-xl font-semibold text-gray-900">Write a Review</h2>
 
         <p
-          className={`text-sm transition-opacity ${
+          className={`text-sm transition-opacity pt-2 ${
             showSuccess
               ? "text-green-700 opacity-100"
               : "text-transparent opacity-0"
@@ -70,7 +70,7 @@ const ReviewForm = () => {
               }`}
             />
 
-            <p className="mt-1 min-h-[20px] text-sm text-red-600">
+            <p className="mt-1 min-h-[20px] py-2 text-sm text-red-600">
               {submitted && errors.name}
             </p>
           </div>
@@ -101,7 +101,7 @@ const ReviewForm = () => {
               ))}
             </div>
 
-            <p className="mt-1 min-h-[20px] text-sm text-red-600">
+            <p className="mt-1 min-h-[20px] py-2 text-sm text-red-600">
               {submitted ? (errors.rating ?? "") : ""}
             </p>
           </div>
@@ -128,13 +128,13 @@ const ReviewForm = () => {
               }`}
             />
 
-            <div className="mt-1 flex justify-between">
+            <div className="mt-1 py-2 flex items-center justify-between">
               <p className="min-h-[20px] text-sm text-red-600">
                 {submitted && errors.review}
               </p>
-              <span className="text-xs text-gray-500">
+              <p className="text-xs text-gray-500">
                 {review.length} / {MAX_REVIEW_LENGTH}
-              </span>
+              </p>
             </div>
           </div>
 
