@@ -5,7 +5,7 @@
     "imageUrl": "/assets/1.png",
     "cuisine": "Japanese",
     "priceRange": "$$",
-    "description": "Authentic ramen with rich broth and handmade noodles.",
+    "description": "Ramen autentic, cu supă bogată și intens aromată, obținută prin fierbere lentă, după rețete tradiționale japoneze. Tăițeii sunt făcuți manual, cu o textură perfect echilibrată, creați pentru a absorbi fiecare aromă. Fiecare bol oferă o experiență reconfortantă și profund savuroasă, inspirată din ramen-ya-urile clasice din Japonia. ",
     "location": {
       "address": "5th Avenue",
       "neighborhood": "Midtown"
@@ -41,6 +41,105 @@
         "rating": 5,
         "comment": "Broth was incredibly rich. Will come again!",
         "createdAt": "2026-02-12T12:00:00.000Z"
+      },
+      {
+        "id": 1772136413616,
+        "restaurantId": 1,
+        "user": {
+          "id": 1772136413616,
+          "name": "andreea"
+        },
+        "rating": 2,
+        "comment": "good",
+        "createdAt": "2026-02-26T20:06:53.616Z"
+      },
+      {
+        "id": 1772136443297,
+        "restaurantId": 1,
+        "user": {
+          "id": 1772136443297,
+          "name": "Tom"
+        },
+        "rating": 5,
+        "comment": "Amazing!",
+        "createdAt": "2026-02-26T20:07:23.297Z"
+      },
+      {
+        "id": 1772137541209,
+        "restaurantId": 1,
+        "user": {
+          "id": 1772137541209,
+          "name": "andreea"
+        },
+        "rating": 3,
+        "comment": "nice",
+        "createdAt": "2026-02-26T20:25:41.209Z"
+      },
+      {
+        "id": 1772138052782,
+        "restaurantId": 1,
+        "user": {
+          "id": 1772138052782,
+          "name": "John"
+        },
+        "rating": 5,
+        "comment": "Amazing!",
+        "createdAt": "2026-02-26T20:34:12.782Z"
+      },
+      {
+        "id": 1772187704831,
+        "restaurantId": 1,
+        "user": {
+          "id": 1772187704831,
+          "name": "Emily"
+        },
+        "rating": 4,
+        "comment": "We had an amazing dinner! The burrata appetizer was creamy and fresh, my roasted duck was perfectly cooked with a delicious cherry sauce, and the warm chocolate lava cake for dessert was pure heaven. Service was friendly and attentive, the cozy atmosphere made it feel special. Highly recommend— we'll be back soon!",
+        "createdAt": "2026-02-27T10:21:44.831Z"
+      },
+      {
+        "id": 1772187867290,
+        "restaurantId": 1,
+        "user": {
+          "id": 1772187867290,
+          "name": "John"
+        },
+        "rating": 2,
+        "comment": "good food",
+        "createdAt": "2026-02-27T10:24:27.290Z"
+      },
+      {
+        "id": 1772190098360,
+        "restaurantId": 1,
+        "user": {
+          "id": 1772190098360,
+          "name": "John"
+        },
+        "rating": 3,
+        "comment": "nice",
+        "createdAt": "2026-02-27T11:01:38.360Z"
+      },
+      {
+        "id": 1772190420617,
+        "restaurantId": 1,
+        "user": {
+          "id": 1772190420617,
+          "name": "Emily"
+        },
+        "rating": 3,
+        "comment": "We had an amazing dinner! The burrata appetizer was creamy and fresh, my roasted duck was perfectly cooked with a delicious cherry sauce, and the warm chocolate lava cake for dessert was pure heaven. Service was friendly and attentive, the cozy atmosphere made it feel special. Highly recommend— we'll be back soon!",
+        "createdAt": "2026-02-27T11:07:00.617Z"
+      },
+      {
+        "id": 1772193994078,
+        "restaurantId": 1,
+        "user": {
+          "id": 1772193994078,
+          "name": "andreea"
+        },
+        "rating": 2,
+        "comment": "ndksfkifrnnjnjnksbf ndksfkifrnnjnjnksbfndksfkifrnnjnjnksbfndksfkifrnnjnjnksbfndksfkifrnnjnjnksbfndksfkifrnnjnjnksbfndksfkifrnnjnjnksbfndksfkifrnnjnjnksbfndksfkifrnnjnjnksbfndksfkifrnnjnjnksbfndksfkifrnnjnjnksbfndksfkifrnnjnjnksbfndksfkifrnnjnjnksbfndksfkifrnnjnjnksbfndksfkifrnnjnjnksbfndksfkifrnnjnjnksbfndksfkifrnnjnjnksbfndksfkifrnnjnjnksbfndksfkifrnnjnjnksbfndksfkifrnnjnjnksbfndksfkifrnnjnjnksbfndksfkifrnnjnjnksbfndksfkifrnnjnjnksbfndksfkifrnnjnjnksbfndksfkifrnnjnjnksbfndksfkifrnnjnjnksbfndksf",
+        "createdAt": "2026-02-27T12:06:34.078Z"
       }
     ]
   },
@@ -192,5 +291,26 @@
         "createdAt": "2026-02-09T13:15:00.000Z"
       }
     ]
+  },
+  {
+    "id": 6,
+    "name": "Nordic Bites",
+    "imageUrl": "/assets/6.png",
+    "cuisine": "Scandinavian",
+    "priceRange": "$$$",
+    "description": "Modern Nordic cuisine with seasonal ingredients and minimalist plating.",
+    "location": {
+      "address": "Strandvägen 12",
+      "neighborhood": "Stockholm"
+    },
+    "hours": {
+      "monday": "12:00 - 22:00",
+      "tuesday": "12:00 - 22:00",
+      "wednesday": "12:00 - 22:00",
+      "thursday": "12:00 - 22:00",
+      "friday": "12:00 - 23:00",
+      "saturday": "12:00 - 23:00"
+    },
+    "reviews": []
   }
 ]
