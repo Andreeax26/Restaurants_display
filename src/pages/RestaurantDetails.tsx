@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { getRestaurantById, HttpError } from "../data/restaurantsService";
-import type { Restaurant } from "../models/SharedModels";
+import type { Restaurant, Review } from "../models/SharedModels";
 import { DetailsAbout } from "../components/DetailsAbout";
 import { getAverageRating } from "../utils/rating";
 import { DetailsHero } from "../components/DetailsHero";
@@ -15,6 +15,11 @@ const RestaurantDetails = () => {
   const [restaurant, setRestaurant] = useState<Restaurant | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [reviews, setReviews] = useState<Review[]>([]);
+
+  const handleReviewCreated = (createdReview: Review) => {
+    setReviews((previousReviews) => [createdReview, ...previousReviews]);
+  };
 
   useEffect(() => {
     if (!restaurantId.trim()) {
@@ -38,6 +43,7 @@ const RestaurantDetails = () => {
         }
 
         setRestaurant(restaurantFromApi);
+        setReviews(restaurantFromApi.reviews ?? []);
       } catch (error) {
         if (error instanceof HttpError) {
           if (error.status === 0) {
@@ -72,7 +78,7 @@ const RestaurantDetails = () => {
   if (errorMessage) return <div>{errorMessage}</div>;
   if (!restaurant) return <div>Restaurant not found</div>;
 
-  const { name, imageUrl, cuisine, reviews } = restaurant;
+  const { name, imageUrl, cuisine } = restaurant;
 
   const averageRating = getAverageRating(reviews);
   const reviewCount = reviews.length;
@@ -91,15 +97,21 @@ const RestaurantDetails = () => {
         <div className="py-10 lg:py-16 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-8">
           <div className="space-y-10">
             <DetailsAbout restaurant={restaurant} />
-            <div className="lg:hidden">
-              <ReviewForm />
+            <div className="lg:hidden mx-auto w-full max-w-md">
+              <ReviewForm
+                restaurantId={restaurant.id}
+                onReviewCreated={handleReviewCreated}
+              />
             </div>
 
             <ReviewsList reviews={reviews} />
           </div>
 
-          <div className="lg:col-span-1 lg:sticky lg:top-10 justify-self-center w-full max-w-md">
-            <ReviewForm />
+          <div className="hidden lg:block lg:col-span-1 lg:sticky lg:top-10 justify-self-center w-full max-w-md">
+            <ReviewForm
+              restaurantId={restaurant.id}
+              onReviewCreated={handleReviewCreated}
+            />
           </div>
         </div>
       </main>

@@ -1,39 +1,144 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Star } from "lucide-react";
+import type { Review } from "../models/SharedModels";
 
 const MAX_REVIEW_LENGTH = 500;
 
 const validate = (name: string, rating: number, review: string) => {
-  const e: { name?: string; rating?: string; review?: string } = {};
-  if (!name.trim()) e.name = "Name is required";
-  if (rating <= 0) e.rating = "Please select a rating";
-  if (!review.trim()) e.review = "Please write a few words";
-  return e;
+  const errors: { name?: string; rating?: string; review?: string } = {};
+  if (!name.trim()) errors.name = "Name is required";
+  if (rating <= 0) errors.rating = "Please select a rating";
+  if (!review.trim()) errors.review = "Please write a few words";
+  return errors;
 };
 
-const ReviewForm = () => {
-  const [name, setName] = useState("");
-  const [rating, setRating] = useState(0);
-  const [review, setReview] = useState("");
-  const [submitted, setSubmitted] = useState(false);
-  const [showSuccess, setShowSuccess] = useState(false);
+type ReviewFormValues = {
+  name: string;
+  rating: number;
+  review: string;
+};
 
-  const errors = validate(name, rating, review);
+type ReviewFormSubmissionState = {
+  hasAttemptedSubmit: boolean;
+  isSubmitting: boolean;
+  isSuccessMessageVisible: boolean;
+  submissionErrorMessage: string | null;
+};
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setSubmitted(true);
+type ReviewFormProps = {
+  restaurantId: string;
+  onReviewCreated: (review: Review) => void;
+};
 
-    const submitErrors = validate(name, rating, review);
-    if (submitErrors.name || submitErrors.rating || submitErrors.review) return;
+const ReviewForm = ({ restaurantId, onReviewCreated }: ReviewFormProps) => {
+  const [reviewFormValues, setReviewFormValues] = useState<ReviewFormValues>({
+    name: "",
+    rating: 0,
+    review: "",
+  });
 
-    setName("");
-    setRating(0);
-    setReview("");
-    setSubmitted(false);
+  const [reviewFormSubmissionState, setReviewFormSubmissionState] =
+    useState<ReviewFormSubmissionState>({
+      hasAttemptedSubmit: false,
+      isSubmitting: false,
+      isSuccessMessageVisible: false,
+      submissionErrorMessage: null,
+    });
 
-    setShowSuccess(true);
-    setTimeout(() => setShowSuccess(false), 4000);
+  const successMessageTimeoutId = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (successMessageTimeoutId.current !== null) {
+        window.clearTimeout(successMessageTimeoutId.current);
+      }
+    };
+  }, []);
+
+  const validationErrors = validate(
+    reviewFormValues.name,
+    reviewFormValues.rating,
+    reviewFormValues.review
+  );
+
+  const isFormValid =
+    !validationErrors.name &&
+    !validationErrors.rating &&
+    !validationErrors.review;
+
+  const handleSubmit = async (event: React.FormEvent) => {
+    event.preventDefault();
+
+    setReviewFormSubmissionState((previousState) => ({
+      ...previousState,
+      hasAttemptedSubmit: true,
+      submissionErrorMessage: null,
+    }));
+
+    if (!isFormValid) return;
+
+    setReviewFormSubmissionState((previousState) => ({
+      ...previousState,
+      isSubmitting: true,
+    }));
+
+    try {
+      const response = await fetch(
+        `http://localhost:8055/restaurant/${restaurantId}/reviews`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: reviewFormValues.name.trim(),
+            rating: reviewFormValues.rating,
+            review: reviewFormValues.review.trim(),
+          }),
+        }
+      );
+
+      if (!response.ok) {
+        const responseBody = await response.json().catch(() => null);
+        const messageFromServer =
+          typeof responseBody?.error === "string" ? responseBody.error : null;
+
+        throw new Error(messageFromServer ?? "Failed to submit review");
+      }
+
+      const createdReview = await response.json();
+      onReviewCreated(createdReview);
+
+      setReviewFormValues({ name: "", rating: 0, review: "" });
+
+      setReviewFormSubmissionState((previousState) => ({
+        ...previousState,
+        hasAttemptedSubmit: false,
+        isSuccessMessageVisible: true,
+      }));
+
+      if (successMessageTimeoutId.current !== null) {
+        window.clearTimeout(successMessageTimeoutId.current);
+      }
+
+      successMessageTimeoutId.current = window.setTimeout(() => {
+        setReviewFormSubmissionState((previousState) => ({
+          ...previousState,
+          isSuccessMessageVisible: false,
+        }));
+      }, 4000);
+    } catch (error) {
+      const message =
+        error instanceof Error ? error.message : "Something went wrong";
+
+      setReviewFormSubmissionState((previousState) => ({
+        ...previousState,
+        submissionErrorMessage: message,
+      }));
+    } finally {
+      setReviewFormSubmissionState((previousState) => ({
+        ...previousState,
+        isSubmitting: false,
+      }));
+    }
   };
 
   return (
@@ -42,14 +147,20 @@ const ReviewForm = () => {
         <h2 className="text-xl font-semibold text-gray-900">Write a Review</h2>
 
         <p
-          className={`text-sm transition-opacity ${
-            showSuccess
+          className={`text-sm transition-opacity pt-2 ${
+            reviewFormSubmissionState.isSuccessMessageVisible
               ? "text-green-700 opacity-100"
               : "text-transparent opacity-0"
           }`}
         >
           Thank you! Your review has been submitted.
         </p>
+
+        {reviewFormSubmissionState.submissionErrorMessage && (
+          <p className="mt-2 text-sm text-red-700">
+            {reviewFormSubmissionState.submissionErrorMessage}
+          </p>
+        )}
 
         <form onSubmit={handleSubmit} className="mt-3">
           <div>
@@ -62,16 +173,25 @@ const ReviewForm = () => {
             <input
               id="name"
               type="text"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
+              value={reviewFormValues.name}
+              onChange={(event) =>
+                setReviewFormValues((previousValues) => ({
+                  ...previousValues,
+                  name: event.target.value,
+                }))
+              }
               placeholder="Enter your name"
               className={`w-full rounded-md border bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400 ${
-                submitted && errors.name ? "border-red-500" : "border-gray-300"
+                reviewFormSubmissionState.hasAttemptedSubmit &&
+                validationErrors.name
+                  ? "border-red-500"
+                  : "border-gray-300"
               }`}
             />
 
-            <p className="mt-1 min-h-[20px] text-sm text-red-600">
-              {submitted && errors.name}
+            <p className="mt-1 min-h-[20px] py-2 text-sm text-red-600">
+              {reviewFormSubmissionState.hasAttemptedSubmit &&
+                validationErrors.name}
             </p>
           </div>
 
@@ -85,13 +205,18 @@ const ReviewForm = () => {
                 <button
                   key={value}
                   type="button"
-                  onClick={() => setRating(value)}
+                  onClick={() =>
+                    setReviewFormValues((previousValues) => ({
+                      ...previousValues,
+                      rating: value,
+                    }))
+                  }
                   className="rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500"
                   aria-label={`${value} star`}
                 >
                   <Star
                     className={`h-7 w-7 ${
-                      value <= rating
+                      value <= reviewFormValues.rating
                         ? "fill-yellow-500 stroke-yellow-500"
                         : "stroke-gray-400 hover:stroke-yellow-400"
                     }`}
@@ -101,8 +226,10 @@ const ReviewForm = () => {
               ))}
             </div>
 
-            <p className="mt-1 min-h-[20px] text-sm text-red-600">
-              {submitted ? (errors.rating ?? "") : ""}
+            <p className="mt-1 min-h-[20px] py-2 text-sm text-red-600">
+              {reviewFormSubmissionState.hasAttemptedSubmit
+                ? (validationErrors.rating ?? "")
+                : ""}
             </p>
           </div>
 
@@ -117,32 +244,51 @@ const ReviewForm = () => {
             <textarea
               id="review"
               rows={4}
-              value={review}
+              value={reviewFormValues.review}
               maxLength={MAX_REVIEW_LENGTH}
-              onChange={(e) => setReview(e.target.value)}
+              onChange={(event) =>
+                setReviewFormValues((previousValues) => ({
+                  ...previousValues,
+                  review: event.target.value,
+                }))
+              }
               placeholder="Share your experience at this restaurant..."
               className={`w-full rounded-md border bg-white px-3 py-2 text-sm  overflow-hidden focus:outline-none focus:border-orange-500 ${
-                submitted && errors.review
+                reviewFormSubmissionState.hasAttemptedSubmit &&
+                validationErrors.review
                   ? "border-red-500"
                   : "border-gray-300"
               }`}
             />
 
-            <div className="mt-1 flex justify-between">
+            <div className="mt-1 py-2 flex items-center justify-between">
               <p className="min-h-[20px] text-sm text-red-600">
-                {submitted && errors.review}
+                {reviewFormSubmissionState.hasAttemptedSubmit &&
+                  validationErrors.review}
               </p>
-              <span className="text-xs text-gray-500">
-                {review.length} / {MAX_REVIEW_LENGTH}
-              </span>
+              {reviewFormValues.review.length === MAX_REVIEW_LENGTH && (
+                <p className="text-sm text-yellow-600">
+                  Maximum length reached!
+                </p>
+              )}
+              <p className="text-xs text-gray-500">
+                {reviewFormValues.review.length} / {MAX_REVIEW_LENGTH}
+              </p>
             </div>
           </div>
 
           <button
             type="submit"
-            className="w-full rounded-md bg-orange-600 py-3 text-sm font-medium text-white hover:bg-orange-700 transition-colors"
+            disabled={reviewFormSubmissionState.isSubmitting}
+            className={`w-full rounded-md py-3 text-sm font-medium text-white transition-colors ${
+              reviewFormSubmissionState.isSubmitting
+                ? "bg-orange-400 cursor-not-allowed"
+                : "bg-orange-600 hover:bg-orange-700"
+            }`}
           >
-            Submit Review
+            {reviewFormSubmissionState.isSubmitting
+              ? "Submitting..."
+              : "Submit Review"}
           </button>
         </form>
       </div>
