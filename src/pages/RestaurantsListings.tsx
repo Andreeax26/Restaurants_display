@@ -1,46 +1,11 @@
 import "tailwindcss";
-import { useEffect, useState } from "react";
-import { getRestaurants, HttpError } from "../data/restaurantsService";
+import { useOutletContext } from "react-router-dom";
+import type { RestaurantsLayoutContext } from "../components/Layout";
 import { RestaurantCard } from "../components/RestaurantCard";
-import type { Restaurant } from "../models/SharedModels";
 
 const RestaurantsListings = () => {
-  const [restaurants, setRestaurants] = useState<Restaurant[]>([]);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
-
-  useEffect(() => {
-    const loadRestaurants = async (): Promise<void> => {
-      try {
-        setIsLoading(true);
-        setErrorMessage(null);
-
-        const restaurantsFromApi = await getRestaurants();
-        setRestaurants(restaurantsFromApi);
-      } catch (error) {
-        if (error instanceof HttpError) {
-          if (error.status === 0) {
-            setErrorMessage("The server cannot be reached.");
-            return;
-          }
-
-          if (error.status === 500) {
-            setErrorMessage("A server error occurred. Please try again.");
-            return;
-          }
-
-          setErrorMessage(error.message);
-          return;
-        }
-
-        setErrorMessage("An unexpected error occurred.");
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    loadRestaurants();
-  }, []);
+  const { restaurants, isLoading, errorMessage } =
+    useOutletContext<RestaurantsLayoutContext>();
 
   if (isLoading) {
     return <div className="text-center">Loading restaurants...</div>;

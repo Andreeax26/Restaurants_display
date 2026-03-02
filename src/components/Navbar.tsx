@@ -1,27 +1,16 @@
 import { HiOutlineMoon } from "react-icons/hi2";
-import { useEffect, useState } from "react";
 import logo from "/assets/logo.png";
 import "../styles/tailwind.css";
 import SearchBar from "./SearchBar";
-import { getRestaurants } from "../data/restaurantsService";
 import type { Restaurant } from "../models/SharedModels";
 
-const Navbar = () => {
-  const [restaurants, setRestaurants] = useState<Restaurant[]>([]);
+type NavbarProps = {
+  restaurants: Restaurant[];
+  isLoading: boolean;
+  errorMessage: string | null;
+};
 
-  useEffect(() => {
-    const load = async () => {
-      try {
-        const data = await getRestaurants();
-        setRestaurants(data);
-      } catch {
-        setRestaurants([]);
-      }
-    };
-
-    load();
-  }, []);
-
+const Navbar = ({ restaurants, isLoading, errorMessage }: NavbarProps) => {
   return (
     <nav className="w-full bg-nav-background shadow-sm">
       <div className="mx-auto max-w-7xl px-4 py-3">
@@ -82,7 +71,11 @@ const Navbar = () => {
               lg:w-1/2
             "
           >
-            <SearchBar restaurants={restaurants} />
+            <SearchBar
+              restaurants={restaurants}
+              isLoading={isLoading}
+              errorMessage={errorMessage}
+            />
           </div>
         </div>
       </div>
