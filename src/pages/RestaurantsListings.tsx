@@ -1,54 +1,96 @@
 import "tailwindcss";
-import { useEffect, useState } from "react";
-import { getRestaurants, HttpError } from "../data/restaurantsService";
+import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  getRestaurants,
+  getCuisines,
+  HttpError,
+} from "../data/restaurantsService";
 import { RestaurantCard } from "../components/RestaurantCard";
 import type { Restaurant } from "../models/SharedModels";
 
 const RestaurantsListings = () => {
   const [restaurants, setRestaurants] = useState<Restaurant[]>([]);
+  const [cuisines, setCuisines] = useState<string[]>([]);
+
+  const [selectedCuisines, setSelectedCuisines] = useState<string[]>([]);
+  const [isOpen, setIsOpen] = useState<boolean>(false);
+
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
+  const dropdownRef = useRef<HTMLDivElement | null>(null);
+
   useEffect(() => {
-    const loadRestaurants = async (): Promise<void> => {
+    const loadData = async (): Promise<void> => {
       try {
         setIsLoading(true);
         setErrorMessage(null);
 
         const restaurantsFromApi = await getRestaurants();
+        const cuisinesFromApi = await getCuisines();
+
         setRestaurants(restaurantsFromApi);
+        setCuisines(cuisinesFromApi);
       } catch (error) {
         if (error instanceof HttpError) {
-          if (error.status === 0) {
-            setErrorMessage("The server cannot be reached.");
-            return;
-          }
-
-          if (error.status === 500) {
-            setErrorMessage("A server error occurred. Please try again.");
-            return;
-          }
-
-          setErrorMessage(error.message);
-          return;
+          if (error.status === 0)
+            return setErrorMessage("The server cannot be reached.");
+          if (error.status === 500)
+            return setErrorMessage(
+              "A server error occurred. Please try again."
+            );
+          return setErrorMessage(error.message);
         }
-
         setErrorMessage("An unexpected error occurred.");
       } finally {
         setIsLoading(false);
       }
     };
 
-    loadRestaurants();
+    loadData();
   }, []);
 
-  if (isLoading) {
-    return <div className="text-center">Loading restaurants...</div>;
-  }
+  useEffect(() => {
+    const handleMouseDown = (event: MouseEvent) => {
+      const targetNode = event.target as Node | null;
+      if (
+        dropdownRef.current &&
+        targetNode &&
+        !dropdownRef.current.contains(targetNode)
+      ) {
+        setIsOpen(false);
+      }
+    };
 
-  if (errorMessage) {
+    document.addEventListener("mousedown", handleMouseDown);
+    return () => document.removeEventListener("mousedown", handleMouseDown);
+  }, []);
+
+  const toggleCuisine = (cuisine: string) => {
+    setSelectedCuisines((prev) => {
+      if (prev.includes(cuisine)) {
+        return prev.filter((c) => c !== cuisine);
+      }
+      return [...prev, cuisine];
+    });
+  };
+
+  const clearAll = () => setSelectedCuisines([]);
+
+  const buttonLabel =
+    selectedCuisines.length === 0
+      ? "All"
+      : `${selectedCuisines.length} selected`;
+
+  const visibleRestaurants = useMemo(() => {
+    if (selectedCuisines.length === 0) return restaurants;
+    return restaurants.filter((r) => selectedCuisines.includes(r.cuisine));
+  }, [restaurants, selectedCuisines]);
+
+  if (isLoading)
+    return <div className="text-center">Loading restaurants...</div>;
+  if (errorMessage)
     return <div className="text-center text-red-600">{errorMessage}</div>;
-  }
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
@@ -60,10 +102,61 @@ const RestaurantsListings = () => {
         Read honest and share your dining experience with our community
       </p>
 
+      <div className="mt-6 flex items-center justify-end gap-3">
+        <span className="text-sm text-slate-500">Filter</span>
+
+        <div className="relative" ref={dropdownRef}>
+          <button
+            type="button"
+            onClick={() => setIsOpen((prev) => !prev)}
+            className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm text-slate-700 shadow-sm hover:bg-slate-50"
+            aria-expanded={isOpen}
+            aria-haspopup="true"
+          >
+            {buttonLabel}
+          </button>
+
+          {isOpen && (
+            <div className="absolute right-0 z-10 mt-2 w-72 rounded-xl border border-slate-200 bg-white shadow-lg">
+              <div className="py-2">
+                <label className="flex cursor-pointer items-center gap-2 px-4 py-2 hover:bg-slate-50">
+                  <input
+                    type="checkbox"
+                    checked={selectedCuisines.length === 0}
+                    onChange={clearAll}
+                  />
+                  <span className="text-sm text-slate-700">All</span>
+                </label>
+
+                {cuisines.map((cuisine) => (
+                  <label
+                    key={cuisine}
+                    className="flex cursor-pointer items-center gap-2 px-4 py-2 hover:bg-slate-50"
+                  >
+                    <input
+                      type="checkbox"
+                      checked={selectedCuisines.includes(cuisine)}
+                      onChange={() => toggleCuisine(cuisine)}
+                    />
+                    <span className="text-sm text-slate-700">{cuisine}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+
       <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {restaurants.map((restaurant) => (
-          <RestaurantCard key={restaurant.id} restaurant={restaurant} />
-        ))}
+        {visibleRestaurants.length === 0 ? (
+          <div className="col-span-full text-center text-slate-600">
+            No restaurants match these cuisines.
+          </div>
+        ) : (
+          visibleRestaurants.map((restaurant) => (
+            <RestaurantCard key={restaurant.id} restaurant={restaurant} />
+          ))
+        )}
       </div>
     </div>
   );
