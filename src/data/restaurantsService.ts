@@ -73,3 +73,29 @@ export const getReviewsByRestaurantId = async (
   );
   return reviews ?? [];
 };
+
+export type CreateReviewPayload = {
+  name: string;
+  rating: number;
+  review: string;
+};
+
+export const addReviewByRestaurantId = async (
+  restaurantId: string,
+  payload: CreateReviewPayload
+): Promise<Review> => {
+  const createdReview = await fetchJson<Review>(
+    API_ROUTES.restaurantReviews(restaurantId),
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    }
+  );
+
+  if (createdReview === null) {
+    throw new HttpError(404, "Restaurant not found");
+  }
+
+  return createdReview;
+};

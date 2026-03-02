@@ -21,7 +21,10 @@
       {
         "id": 1,
         "restaurantId": 1,
-        "user": { "id": 1, "name": "John Smith" },
+        "user": {
+          "id": 1,
+          "name": "John Smith"
+        },
         "rating": 5,
         "comment": "Amazing food and great atmosphere!",
         "createdAt": "2026-02-10T14:30:00.000Z"
@@ -29,7 +32,10 @@
       {
         "id": 2,
         "restaurantId": 1,
-        "user": { "id": 2, "name": "Sarah Johnson" },
+        "user": {
+          "id": 2,
+          "name": "Sarah Johnson"
+        },
         "rating": 2,
         "comment": "Really enjoyed the meal.",
         "createdAt": "2026-02-11T18:15:00.000Z"
@@ -37,14 +43,93 @@
       {
         "id": 7,
         "restaurantId": 1,
-        "user": { "id": 7, "name": "Michael Lee" },
+        "user": {
+          "id": 7,
+          "name": "Michael Lee"
+        },
         "rating": 5,
         "comment": "Broth was incredibly rich. Will come again!",
         "createdAt": "2026-02-12T12:00:00.000Z"
+      },
+      {
+        "id": 1772136413616,
+        "restaurantId": 1,
+        "user": {
+          "id": 1772136413616,
+          "name": "andreea"
+        },
+        "rating": 2,
+        "comment": "good",
+        "createdAt": "2026-02-26T20:06:53.616Z"
+      },
+      {
+        "id": 1772136443297,
+        "restaurantId": 1,
+        "user": {
+          "id": 1772136443297,
+          "name": "Tom"
+        },
+        "rating": 5,
+        "comment": "Amazing!",
+        "createdAt": "2026-02-26T20:07:23.297Z"
+      },
+      {
+        "id": 1772137541209,
+        "restaurantId": 1,
+        "user": {
+          "id": 1772137541209,
+          "name": "andreea"
+        },
+        "rating": 3,
+        "comment": "nice",
+        "createdAt": "2026-02-26T20:25:41.209Z"
+      },
+      {
+        "id": 1772138052782,
+        "restaurantId": 1,
+        "user": {
+          "id": 1772138052782,
+          "name": "John"
+        },
+        "rating": 5,
+        "comment": "Amazing!",
+        "createdAt": "2026-02-26T20:34:12.782Z"
+      },
+      {
+        "id": 1772441631764,
+        "restaurantId": 1,
+        "user": {
+          "id": 1772441631764,
+          "name": "andreea"
+        },
+        "rating": 2,
+        "comment": "nice",
+        "createdAt": "2026-03-02T08:53:51.764Z"
+      },
+      {
+        "id": 1772441640530,
+        "restaurantId": 1,
+        "user": {
+          "id": 1772441640530,
+          "name": "andreea"
+        },
+        "rating": 3,
+        "comment": "nice",
+        "createdAt": "2026-03-02T08:54:00.530Z"
+      },
+      {
+        "id": 1772441658556,
+        "restaurantId": 1,
+        "user": {
+          "id": 1772441658556,
+          "name": "andreea"
+        },
+        "rating": 2,
+        "comment": "vvbnjmytre",
+        "createdAt": "2026-03-02T08:54:18.556Z"
       }
     ]
   },
-
   {
     "id": 2,
     "name": "Casa del Forno",
@@ -65,7 +150,10 @@
       {
         "id": 3,
         "restaurantId": 2,
-        "user": { "id": 3, "name": "Alice" },
+        "user": {
+          "id": 3,
+          "name": "Alice"
+        },
         "rating": 5,
         "comment": "Best carbonara I've had!",
         "createdAt": "2026-02-09T19:10:00.000Z"
@@ -73,7 +161,10 @@
       {
         "id": 8,
         "restaurantId": 2,
-        "user": { "id": 8, "name": "Marco" },
+        "user": {
+          "id": 8,
+          "name": "Marco"
+        },
         "rating": 4,
         "comment": "Very cozy place and friendly staff.",
         "createdAt": "2026-02-10T20:25:00.000Z"
@@ -81,14 +172,16 @@
       {
         "id": 9,
         "restaurantId": 2,
-        "user": { "id": 9, "name": "Laura" },
+        "user": {
+          "id": 9,
+          "name": "Laura"
+        },
         "rating": 5,
         "comment": "Loved the tiramisu!",
         "createdAt": "2026-02-12T10:45:00.000Z"
       }
     ]
   },
-
   {
     "id": 3,
     "name": "Blue Olive",
@@ -108,7 +201,10 @@
       {
         "id": 4,
         "restaurantId": 3,
-        "user": { "id": 4, "name": "Maria" },
+        "user": {
+          "id": 4,
+          "name": "Maria"
+        },
         "rating": 5,
         "comment": "Fantastic view and delicious food!",
         "createdAt": "2026-02-08T16:40:00.000Z"
@@ -116,14 +212,16 @@
       {
         "id": 10,
         "restaurantId": 3,
-        "user": { "id": 10, "name": "Alex" },
+        "user": {
+          "id": 10,
+          "name": "Alex"
+        },
         "rating": 4,
         "comment": "Loved the seafood platter.",
         "createdAt": "2026-02-09T18:00:00.000Z"
       }
     ]
   },
-
   {
     "id": 4,
     "name": "Fire & Sangria",
@@ -143,7 +241,10 @@
       {
         "id": 5,
         "restaurantId": 4,
-        "user": { "id": 5, "name": "Carlos" },
+        "user": {
+          "id": 5,
+          "name": "Carlos"
+        },
         "rating": 4,
         "comment": "Great atmosphere and tapas!",
         "createdAt": "2026-02-07T20:05:00.000Z"
@@ -151,14 +252,16 @@
       {
         "id": 11,
         "restaurantId": 4,
-        "user": { "id": 11, "name": "Elena" },
+        "user": {
+          "id": 11,
+          "name": "Elena"
+        },
         "rating": 5,
         "comment": "Best sangria in town!",
         "createdAt": "2026-02-11T21:10:00.000Z"
       }
     ]
   },
-
   {
     "id": 5,
     "name": "Spice Lotus",
@@ -178,7 +281,10 @@
       {
         "id": 6,
         "restaurantId": 5,
-        "user": { "id": 6, "name": "Nina" },
+        "user": {
+          "id": 6,
+          "name": "Nina"
+        },
         "rating": 5,
         "comment": "Absolutely loved the spice levels!",
         "createdAt": "2026-02-06T12:00:00.000Z"
@@ -186,7 +292,10 @@
       {
         "id": 12,
         "restaurantId": 5,
-        "user": { "id": 12, "name": "Arun" },
+        "user": {
+          "id": 12,
+          "name": "Arun"
+        },
         "rating": 4,
         "comment": "Very flavorful dishes.",
         "createdAt": "2026-02-09T13:15:00.000Z"
