@@ -279,9 +279,16 @@ const ReviewForm = ({ restaurantId, onReviewCreated }: ReviewFormProps) => {
 
           <button
             type="submit"
-            className="w-full rounded-md bg-orange-600 py-3 text-sm font-medium text-white hover:bg-orange-700 transition-colors"
+            disabled={reviewFormSubmissionState.isSubmitting}
+            className={`w-full rounded-md py-3 text-sm font-medium text-white transition-colors ${
+              reviewFormSubmissionState.isSubmitting
+                ? "bg-orange-400 cursor-not-allowed"
+                : "bg-orange-600 hover:bg-orange-700"
+            }`}
           >
-            Submit Review
+            {reviewFormSubmissionState.isSubmitting
+              ? "Submitting..."
+              : "Submit Review"}
           </button>
         </form>
       </div>

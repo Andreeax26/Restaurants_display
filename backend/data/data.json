@@ -94,6 +94,39 @@
         "rating": 5,
         "comment": "Amazing!",
         "createdAt": "2026-02-26T20:34:12.782Z"
+      },
+      {
+        "id": 1772441631764,
+        "restaurantId": 1,
+        "user": {
+          "id": 1772441631764,
+          "name": "andreea"
+        },
+        "rating": 2,
+        "comment": "nice",
+        "createdAt": "2026-03-02T08:53:51.764Z"
+      },
+      {
+        "id": 1772441640530,
+        "restaurantId": 1,
+        "user": {
+          "id": 1772441640530,
+          "name": "andreea"
+        },
+        "rating": 3,
+        "comment": "nice",
+        "createdAt": "2026-03-02T08:54:00.530Z"
+      },
+      {
+        "id": 1772441658556,
+        "restaurantId": 1,
+        "user": {
+          "id": 1772441658556,
+          "name": "andreea"
+        },
+        "rating": 2,
+        "comment": "vvbnjmytre",
+        "createdAt": "2026-03-02T08:54:18.556Z"
       }
     ]
   },
