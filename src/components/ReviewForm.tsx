@@ -66,6 +66,8 @@ const ReviewForm = ({ restaurantId, onReviewCreated }: ReviewFormProps) => {
     !validationErrors.rating &&
     !validationErrors.review;
 
+  const showErrors = reviewFormSubmissionState.hasAttemptedSubmit;
+
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
 
@@ -144,9 +146,17 @@ const ReviewForm = ({ restaurantId, onReviewCreated }: ReviewFormProps) => {
   return (
     <section className="px-4">
       <div className="max-w-md rounded-2xl border border-gray-200 bg-cards p-6 shadow-sm">
-        <h2 className="text-xl font-semibold text-gray-900">Write a Review</h2>
+        <div
+          role="heading"
+          aria-level={2}
+          className="text-xl font-semibold text-gray-900"
+        >
+          Write a Review
+        </div>
 
         <p
+          role="status"
+          aria-live="polite"
           className={`text-sm transition-opacity pt-2 ${
             reviewFormSubmissionState.isSuccessMessageVisible
               ? "text-green-700 opacity-100"
@@ -157,7 +167,7 @@ const ReviewForm = ({ restaurantId, onReviewCreated }: ReviewFormProps) => {
         </p>
 
         {reviewFormSubmissionState.submissionErrorMessage && (
-          <p className="mt-2 text-sm text-red-700">
+          <p role="alert" className="mt-2 text-sm text-red-700">
             {reviewFormSubmissionState.submissionErrorMessage}
           </p>
         )}
@@ -172,26 +182,31 @@ const ReviewForm = ({ restaurantId, onReviewCreated }: ReviewFormProps) => {
             </label>
             <input
               id="name"
+              name="name"
+              autoComplete="name"
               type="text"
               value={reviewFormValues.name}
               onChange={(event) =>
-                setReviewFormValues((previousValues) => ({
-                  ...previousValues,
+                setReviewFormValues((prev) => ({
+                  ...prev,
                   name: event.target.value,
                 }))
               }
               placeholder="Enter your name"
+              aria-invalid={showErrors && !!validationErrors.name}
+              aria-describedby="name-error"
               className={`w-full rounded-md border bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400 ${
-                reviewFormSubmissionState.hasAttemptedSubmit &&
-                validationErrors.name
+                showErrors && validationErrors.name
                   ? "border-red-500"
                   : "border-gray-300"
               }`}
             />
 
-            <p className="mt-1 min-h-[20px] py-2 text-sm text-red-600">
-              {reviewFormSubmissionState.hasAttemptedSubmit &&
-                validationErrors.name}
+            <p
+              id="name-error"
+              className="mt-1 min-h-[20px] py-2 text-sm text-red-600"
+            >
+              {showErrors ? (validationErrors.name ?? "") : ""}
             </p>
           </div>
 
@@ -200,21 +215,19 @@ const ReviewForm = ({ restaurantId, onReviewCreated }: ReviewFormProps) => {
               Your Rating
             </label>
 
-            <div className="flex gap-1">
+            <div className="flex gap-1" aria-describedby="rating-error">
               {[1, 2, 3, 4, 5].map((value) => (
                 <button
                   key={value}
                   type="button"
                   onClick={() =>
-                    setReviewFormValues((previousValues) => ({
-                      ...previousValues,
-                      rating: value,
-                    }))
+                    setReviewFormValues((prev) => ({ ...prev, rating: value }))
                   }
                   className="rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500"
                   aria-label={`${value} star`}
                 >
                   <Star
+                    aria-hidden="true"
                     className={`h-7 w-7 ${
                       value <= reviewFormValues.rating
                         ? "fill-yellow-500 stroke-yellow-500"
@@ -226,10 +239,11 @@ const ReviewForm = ({ restaurantId, onReviewCreated }: ReviewFormProps) => {
               ))}
             </div>
 
-            <p className="mt-1 min-h-[20px] py-2 text-sm text-red-600">
-              {reviewFormSubmissionState.hasAttemptedSubmit
-                ? (validationErrors.rating ?? "")
-                : ""}
+            <p
+              id="rating-error"
+              className="mt-1 min-h-[20px] py-2 text-sm text-red-600"
+            >
+              {showErrors ? (validationErrors.rating ?? "") : ""}
             </p>
           </div>
 
@@ -243,35 +257,35 @@ const ReviewForm = ({ restaurantId, onReviewCreated }: ReviewFormProps) => {
 
             <textarea
               id="review"
+              name="review"
               rows={4}
               value={reviewFormValues.review}
               maxLength={MAX_REVIEW_LENGTH}
               onChange={(event) =>
-                setReviewFormValues((previousValues) => ({
-                  ...previousValues,
+                setReviewFormValues((prev) => ({
+                  ...prev,
                   review: event.target.value,
                 }))
               }
               placeholder="Share your experience at this restaurant..."
-              className={`w-full rounded-md border bg-white px-3 py-2 text-sm  overflow-hidden focus:outline-none focus:border-orange-500 ${
-                reviewFormSubmissionState.hasAttemptedSubmit &&
-                validationErrors.review
+              aria-invalid={showErrors && !!validationErrors.review}
+              aria-describedby="review-error review-count"
+              className={`w-full rounded-md border bg-white px-3 py-2 text-sm overflow-hidden focus:outline-none focus:border-orange-500 ${
+                showErrors && validationErrors.review
                   ? "border-red-500"
                   : "border-gray-300"
               }`}
             />
 
             <div className="mt-1 py-2 flex items-center justify-between">
-              <p className="min-h-[20px] text-sm text-red-600">
-                {reviewFormSubmissionState.hasAttemptedSubmit &&
-                  validationErrors.review}
+              <p
+                id="review-error"
+                className="min-h-[20px] text-sm text-red-600"
+              >
+                {showErrors ? (validationErrors.review ?? "") : ""}
               </p>
-              {reviewFormValues.review.length === MAX_REVIEW_LENGTH && (
-                <p className="text-sm text-yellow-600">
-                  Maximum length reached!
-                </p>
-              )}
-              <p className="text-xs text-gray-500">
+
+              <p id="review-count" className="text-xs text-gray-500">
                 {reviewFormValues.review.length} / {MAX_REVIEW_LENGTH}
               </p>
             </div>

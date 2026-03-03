@@ -127,6 +127,17 @@
         "rating": 2,
         "comment": "vvbnjmytre",
         "createdAt": "2026-03-02T08:54:18.556Z"
+      },
+      {
+        "id": 1772540477814,
+        "restaurantId": 1,
+        "user": {
+          "id": 1772540477814,
+          "name": "Andreea Balan"
+        },
+        "rating": 2,
+        "comment": "bun",
+        "createdAt": "2026-03-03T12:21:17.814Z"
       }
     ]
   },
