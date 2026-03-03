@@ -2,9 +2,11 @@ import "tailwindcss";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useOutletContext } from "react-router-dom";
 import type { RestaurantsLayoutContext } from "../components/Layout";
-import type { Restaurant } from "../models/SharedModels";
 import { RestaurantCard } from "../components/RestaurantCard";
-import { getCuisines, HttpError } from "../data/restaurantsService";
+import { getCuisines } from "../data/restaurantsService";
+
+const CUISINES_ERROR_MESSAGE =
+  "We’re having trouble loading cuisines right now. Please try again in a moment.";
 
 const RestaurantsListings = () => {
   const { restaurants } = useOutletContext<RestaurantsLayoutContext>();
@@ -14,7 +16,7 @@ const RestaurantsListings = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   const [cuisinesLoading, setCuisinesLoading] = useState(true);
-  const [cuisinesError, setCuisinesError] = useState<string | null>(null);
+  const [cuisinesError, setCuisinesError] = useState(false);
 
   const dropdownRef = useRef<HTMLDivElement | null>(null);
 
@@ -22,21 +24,12 @@ const RestaurantsListings = () => {
     const loadCuisines = async () => {
       try {
         setCuisinesLoading(true);
-        setCuisinesError(null);
+        setCuisinesError(false);
 
         const cuisinesFromApi = await getCuisines();
         setCuisines(cuisinesFromApi);
-      } catch (error) {
-        if (error instanceof HttpError) {
-          if (error.status === 0)
-            return setCuisinesError("The server cannot be reached.");
-          if (error.status === 500)
-            return setCuisinesError(
-              "A server error occurred. Please try again."
-            );
-          return setCuisinesError(error.message);
-        }
-        setCuisinesError("An unexpected error occurred.");
+      } catch {
+        setCuisinesError(true);
       } finally {
         setCuisinesLoading(false);
       }
@@ -47,12 +40,9 @@ const RestaurantsListings = () => {
 
   useEffect(() => {
     const handleMouseDown = (event: MouseEvent) => {
-      const targetNode = event.target as Node | null;
-      if (
-        dropdownRef.current &&
-        targetNode &&
-        !dropdownRef.current.contains(targetNode)
-      ) {
+      const clickedNode = event.target as Node;
+
+      if (dropdownRef.current && !dropdownRef.current.contains(clickedNode)) {
         setIsOpen(false);
       }
     };
@@ -62,10 +52,12 @@ const RestaurantsListings = () => {
   }, []);
 
   const toggleCuisine = (cuisine: string) => {
-    setSelectedCuisines((prev) =>
-      prev.includes(cuisine)
-        ? prev.filter((c) => c !== cuisine)
-        : [...prev, cuisine]
+    setSelectedCuisines((previousSelectedCuisines) =>
+      previousSelectedCuisines.includes(cuisine)
+        ? previousSelectedCuisines.filter(
+            (selectedCuisine) => selectedCuisine !== cuisine
+          )
+        : [...previousSelectedCuisines, cuisine]
     );
   };
 
@@ -76,8 +68,9 @@ const RestaurantsListings = () => {
 
   const visibleRestaurants = useMemo(() => {
     if (selectedCuisines.length === 0) return restaurants;
-    return restaurants.filter((r: Restaurant) =>
-      selectedCuisines.includes(r.cuisine)
+
+    return restaurants.filter((restaurant) =>
+      selectedCuisines.includes(restaurant.cuisine)
     );
   }, [restaurants, selectedCuisines]);
 
@@ -97,8 +90,8 @@ const RestaurantsListings = () => {
         <div className="relative" ref={dropdownRef}>
           <button
             type="button"
-            onClick={() => setIsOpen((prev) => !prev)}
-            className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm text-slate-700 shadow-sm hover:bg-slate-50 disabled:opacity-60 disabled:hover:bg-white"
+            onClick={() => setIsOpen((previousIsOpen) => !previousIsOpen)}
+            className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm text-slate-700 shadow-sm hover:bg-slate-50"
             aria-expanded={isOpen}
           >
             {buttonLabel}
@@ -106,20 +99,15 @@ const RestaurantsListings = () => {
 
           {isOpen && (
             <div className="absolute right-0 z-10 mt-2 w-72 rounded-xl border border-slate-200 bg-white shadow-lg p-4">
-              {cuisinesLoading && (
+              {cuisinesLoading ? (
                 <div className="text-sm text-slate-500">
                   Loading cuisines...
                 </div>
-              )}
-
-              {cuisinesError && !cuisinesLoading && (
+              ) : cuisinesError ? (
                 <div className="text-sm text-red-600">
-                  We’re having trouble loading cuisines right now. Please try
-                  again in a moment.
+                  {CUISINES_ERROR_MESSAGE}
                 </div>
-              )}
-
-              {!cuisinesLoading && !cuisinesError && (
+              ) : (
                 <div className="py-2">
                   <label className="flex items-center gap-2 px-4 py-2 hover:bg-slate-50">
                     <input
