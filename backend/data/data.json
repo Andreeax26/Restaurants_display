@@ -179,6 +179,17 @@
         "rating": 5,
         "comment": "Loved the tiramisu!",
         "createdAt": "2026-02-12T10:45:00.000Z"
+      },
+      {
+        "id": 1772528720785,
+        "restaurantId": 2,
+        "user": {
+          "id": 1772528720785,
+          "name": "andreea"
+        },
+        "rating": 3,
+        "comment": "bffre",
+        "createdAt": "2026-03-03T09:05:20.785Z"
       }
     ]
   },
