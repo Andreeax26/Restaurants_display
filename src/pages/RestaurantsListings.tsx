@@ -69,11 +69,9 @@ const RestaurantsListings = () => {
     );
   };
 
-  const clearAll = () => setSelectedCuisines([]);
-
   const buttonLabel =
     selectedCuisines.length === 0
-      ? "All"
+      ? "Cuisine"
       : `${selectedCuisines.length} selected`;
 
   const visibleRestaurants = useMemo(() => {
@@ -82,8 +80,6 @@ const RestaurantsListings = () => {
       selectedCuisines.includes(r.cuisine)
     );
   }, [restaurants, selectedCuisines]);
-
-  const filterDisabled = cuisinesLoading || !!cuisinesError;
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
@@ -101,55 +97,54 @@ const RestaurantsListings = () => {
         <div className="relative" ref={dropdownRef}>
           <button
             type="button"
-            onClick={() => {
-              if (filterDisabled) return;
-              setIsOpen((prev) => !prev);
-            }}
+            onClick={() => setIsOpen((prev) => !prev)}
             className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm text-slate-700 shadow-sm hover:bg-slate-50 disabled:opacity-60 disabled:hover:bg-white"
             aria-expanded={isOpen}
-            aria-haspopup="true"
-            disabled={filterDisabled}
-            title={
-              cuisinesError
-                ? cuisinesError
-                : cuisinesLoading
-                  ? "Loading cuisines..."
-                  : undefined
-            }
           >
-            {cuisinesLoading
-              ? "Loading..."
-              : cuisinesError
-                ? "Unavailable"
-                : buttonLabel}
+            {buttonLabel}
           </button>
 
-          {isOpen && !filterDisabled && (
-            <div className="absolute right-0 z-10 mt-2 w-72 rounded-xl border border-slate-200 bg-white shadow-lg">
-              <div className="py-2">
-                <label className="flex cursor-pointer items-center gap-2 px-4 py-2 hover:bg-slate-50">
-                  <input
-                    type="checkbox"
-                    checked={selectedCuisines.length === 0}
-                    onChange={clearAll}
-                  />
-                  <span className="text-sm text-slate-700">All</span>
-                </label>
+          {isOpen && (
+            <div className="absolute right-0 z-10 mt-2 w-72 rounded-xl border border-slate-200 bg-white shadow-lg p-4">
+              {cuisinesLoading && (
+                <div className="text-sm text-slate-500">
+                  Loading cuisines...
+                </div>
+              )}
 
-                {cuisines.map((cuisine) => (
-                  <label
-                    key={cuisine}
-                    className="flex cursor-pointer items-center gap-2 px-4 py-2 hover:bg-slate-50"
-                  >
+              {cuisinesError && !cuisinesLoading && (
+                <div className="text-sm text-red-600">
+                  We’re having trouble loading cuisines right now. Please try
+                  again in a moment.
+                </div>
+              )}
+
+              {!cuisinesLoading && !cuisinesError && (
+                <div className="py-2">
+                  <label className="flex items-center gap-2 px-4 py-2 hover:bg-slate-50">
                     <input
                       type="checkbox"
-                      checked={selectedCuisines.includes(cuisine)}
-                      onChange={() => toggleCuisine(cuisine)}
+                      checked={selectedCuisines.length === 0}
+                      onChange={() => setSelectedCuisines([])}
                     />
-                    <span className="text-sm text-slate-700">{cuisine}</span>
+                    <span className="text-sm text-slate-700">All</span>
                   </label>
-                ))}
-              </div>
+
+                  {cuisines.map((cuisine) => (
+                    <label
+                      key={cuisine}
+                      className="flex items-center gap-2 px-4 py-2 hover:bg-slate-50"
+                    >
+                      <input
+                        type="checkbox"
+                        checked={selectedCuisines.includes(cuisine)}
+                        onChange={() => toggleCuisine(cuisine)}
+                      />
+                      <span className="text-sm text-slate-700">{cuisine}</span>
+                    </label>
+                  ))}
+                </div>
+              )}
             </div>
           )}
         </div>
