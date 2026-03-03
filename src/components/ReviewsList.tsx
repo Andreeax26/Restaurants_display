@@ -32,7 +32,7 @@ export const ReviewsList = ({ reviews }: ReviewsListProps) => {
           No reviews yet. Be the first to share your experience!
         </div>
       ) : (
-        <div className="space-y-8">
+        <div className="max-h-[550px] overflow-y-auto space-y-8 pr-2">
           {sortedReviews.map((review) => (
             <ReviewCard key={review.id} review={review} />
           ))}

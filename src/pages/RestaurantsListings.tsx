@@ -1,53 +1,48 @@
 import "tailwindcss";
 import { useEffect, useMemo, useRef, useState } from "react";
-import {
-  getRestaurants,
-  getCuisines,
-  HttpError,
-} from "../data/restaurantsService";
-import { RestaurantCard } from "../components/RestaurantCard";
+import { useOutletContext } from "react-router-dom";
+import type { RestaurantsLayoutContext } from "../components/Layout";
 import type { Restaurant } from "../models/SharedModels";
+import { RestaurantCard } from "../components/RestaurantCard";
+import { getCuisines, HttpError } from "../data/restaurantsService";
 
 const RestaurantsListings = () => {
-  const [restaurants, setRestaurants] = useState<Restaurant[]>([]);
+  const { restaurants } = useOutletContext<RestaurantsLayoutContext>();
+
   const [cuisines, setCuisines] = useState<string[]>([]);
-
   const [selectedCuisines, setSelectedCuisines] = useState<string[]>([]);
-  const [isOpen, setIsOpen] = useState<boolean>(false);
+  const [isOpen, setIsOpen] = useState(false);
 
-  const [isLoading, setIsLoading] = useState<boolean>(true);
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [cuisinesLoading, setCuisinesLoading] = useState(true);
+  const [cuisinesError, setCuisinesError] = useState<string | null>(null);
 
   const dropdownRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    const loadData = async (): Promise<void> => {
+    const loadCuisines = async () => {
       try {
-        setIsLoading(true);
-        setErrorMessage(null);
+        setCuisinesLoading(true);
+        setCuisinesError(null);
 
-        const restaurantsFromApi = await getRestaurants();
         const cuisinesFromApi = await getCuisines();
-
-        setRestaurants(restaurantsFromApi);
         setCuisines(cuisinesFromApi);
       } catch (error) {
         if (error instanceof HttpError) {
           if (error.status === 0)
-            return setErrorMessage("The server cannot be reached.");
+            return setCuisinesError("The server cannot be reached.");
           if (error.status === 500)
-            return setErrorMessage(
+            return setCuisinesError(
               "A server error occurred. Please try again."
             );
-          return setErrorMessage(error.message);
+          return setCuisinesError(error.message);
         }
-        setErrorMessage("An unexpected error occurred.");
+        setCuisinesError("An unexpected error occurred.");
       } finally {
-        setIsLoading(false);
+        setCuisinesLoading(false);
       }
     };
 
-    loadData();
+    loadCuisines();
   }, []);
 
   useEffect(() => {
@@ -67,12 +62,11 @@ const RestaurantsListings = () => {
   }, []);
 
   const toggleCuisine = (cuisine: string) => {
-    setSelectedCuisines((prev) => {
-      if (prev.includes(cuisine)) {
-        return prev.filter((c) => c !== cuisine);
-      }
-      return [...prev, cuisine];
-    });
+    setSelectedCuisines((prev) =>
+      prev.includes(cuisine)
+        ? prev.filter((c) => c !== cuisine)
+        : [...prev, cuisine]
+    );
   };
 
   const clearAll = () => setSelectedCuisines([]);
@@ -84,13 +78,12 @@ const RestaurantsListings = () => {
 
   const visibleRestaurants = useMemo(() => {
     if (selectedCuisines.length === 0) return restaurants;
-    return restaurants.filter((r) => selectedCuisines.includes(r.cuisine));
+    return restaurants.filter((r: Restaurant) =>
+      selectedCuisines.includes(r.cuisine)
+    );
   }, [restaurants, selectedCuisines]);
 
-  if (isLoading)
-    return <div className="text-center">Loading restaurants...</div>;
-  if (errorMessage)
-    return <div className="text-center text-red-600">{errorMessage}</div>;
+  const filterDisabled = cuisinesLoading || !!cuisinesError;
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
@@ -108,15 +101,30 @@ const RestaurantsListings = () => {
         <div className="relative" ref={dropdownRef}>
           <button
             type="button"
-            onClick={() => setIsOpen((prev) => !prev)}
-            className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm text-slate-700 shadow-sm hover:bg-slate-50"
+            onClick={() => {
+              if (filterDisabled) return;
+              setIsOpen((prev) => !prev);
+            }}
+            className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm text-slate-700 shadow-sm hover:bg-slate-50 disabled:opacity-60 disabled:hover:bg-white"
             aria-expanded={isOpen}
             aria-haspopup="true"
+            disabled={filterDisabled}
+            title={
+              cuisinesError
+                ? cuisinesError
+                : cuisinesLoading
+                  ? "Loading cuisines..."
+                  : undefined
+            }
           >
-            {buttonLabel}
+            {cuisinesLoading
+              ? "Loading..."
+              : cuisinesError
+                ? "Unavailable"
+                : buttonLabel}
           </button>
 
-          {isOpen && (
+          {isOpen && !filterDisabled && (
             <div className="absolute right-0 z-10 mt-2 w-72 rounded-xl border border-slate-200 bg-white shadow-lg">
               <div className="py-2">
                 <label className="flex cursor-pointer items-center gap-2 px-4 py-2 hover:bg-slate-50">
