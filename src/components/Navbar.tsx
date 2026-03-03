@@ -6,11 +6,10 @@ import type { Restaurant } from "../models/SharedModels";
 
 type NavbarProps = {
   restaurants: Restaurant[];
-  isLoading: boolean;
-  errorMessage: string | null;
+  searchDisabled: boolean;
 };
 
-const Navbar = ({ restaurants, isLoading, errorMessage }: NavbarProps) => {
+const Navbar = ({ restaurants, searchDisabled }: NavbarProps) => {
   return (
     <nav className="w-full bg-nav-background shadow-sm">
       <div className="mx-auto max-w-7xl px-4 py-3">
@@ -71,11 +70,7 @@ const Navbar = ({ restaurants, isLoading, errorMessage }: NavbarProps) => {
               lg:w-1/2
             "
           >
-            <SearchBar
-              restaurants={restaurants}
-              isLoading={isLoading}
-              errorMessage={errorMessage}
-            />
+            <SearchBar restaurants={restaurants} disabled={searchDisabled} />
           </div>
         </div>
       </div>

@@ -4,16 +4,7 @@ import type { RestaurantsLayoutContext } from "../components/Layout";
 import { RestaurantCard } from "../components/RestaurantCard";
 
 const RestaurantsListings = () => {
-  const { restaurants, isLoading, errorMessage } =
-    useOutletContext<RestaurantsLayoutContext>();
-
-  if (isLoading) {
-    return <div className="text-center">Loading restaurants...</div>;
-  }
-
-  if (errorMessage) {
-    return <div className="text-center text-red-600">{errorMessage}</div>;
-  }
+  const { restaurants } = useOutletContext<RestaurantsLayoutContext>();
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
