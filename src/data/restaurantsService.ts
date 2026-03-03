@@ -74,6 +74,11 @@ export const getReviewsByRestaurantId = async (
   return reviews ?? [];
 };
 
+export const getCuisines = async (): Promise<string[]> => {
+  const cuisines = await fetchJson<string[]>(API_ROUTES.cuisines());
+  return cuisines ?? [];
+};
+
 export type CreateReviewPayload = {
   name: string;
   rating: number;

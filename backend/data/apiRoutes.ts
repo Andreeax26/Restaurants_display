@@ -8,4 +8,6 @@ export const API_ROUTES = {
 
   restaurantReviews: (restaurantId: string) =>
     `${API_BASE_URL}/restaurant/${restaurantId}/reviews`,
+
+  cuisines: () => `${API_BASE_URL}/cuisines`,
 } as const;

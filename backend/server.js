@@ -90,6 +90,23 @@ expressApplication.get("/restaurant/:id/reviews", async (request, response) => {
   }
 });
 
+expressApplication.get("/cuisines", async (request, response) => {
+  try {
+    const restaurantsData = await readRestaurantData();
+
+    const cuisines = Array.from(
+      new Set(
+        restaurantsData
+          .map((r) => (r.cuisine ?? "").trim())
+          .filter((c) => c.length > 0),
+      ),
+    ).sort((a, b) => a.localeCompare(b));
+
+    response.json(cuisines);
+  } catch {
+    response.status(500).json({ error: "Failed to load cuisines" });
+  }
+});
 const writeRestaurantData = async (restaurantsData) => {
   await fileSystemPromises.writeFile(
     restaurantDataFilePath,
