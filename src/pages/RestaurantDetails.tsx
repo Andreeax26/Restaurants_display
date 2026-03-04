@@ -74,8 +74,13 @@ const RestaurantDetails = () => {
     loadRestaurant();
   }, [restaurantId]);
 
-  if (isLoading) return <div>Loading restaurant...</div>;
-  if (errorMessage) return <div>{errorMessage}</div>;
+  if (isLoading)
+    return (
+      <div role="status" aria-live="polite">
+        Loading restaurant...
+      </div>
+    );
+  if (errorMessage) return <div role="alert">{errorMessage}</div>;
   if (!restaurant) return <div>Restaurant not found</div>;
 
   const { name, imageUrl, cuisine } = restaurant;

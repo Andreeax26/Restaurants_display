@@ -19,6 +19,7 @@ const RestaurantsListings = () => {
   const [cuisinesError, setCuisinesError] = useState(false);
 
   const dropdownRef = useRef<HTMLDivElement | null>(null);
+  const cuisineCheckboxRefs = useRef<Array<HTMLInputElement | null>>([]);
 
   useEffect(() => {
     const loadCuisines = async () => {
@@ -39,16 +40,17 @@ const RestaurantsListings = () => {
   }, []);
 
   useEffect(() => {
-    const handleMouseDown = (event: MouseEvent) => {
-      const clickedNode = event.target as Node;
-
-      if (dropdownRef.current && !dropdownRef.current.contains(clickedNode)) {
+    const handleDocumentClick = (event: MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
         setIsOpen(false);
       }
     };
 
-    document.addEventListener("mousedown", handleMouseDown);
-    return () => document.removeEventListener("mousedown", handleMouseDown);
+    document.addEventListener("click", handleDocumentClick);
+    return () => document.removeEventListener("click", handleDocumentClick);
   }, []);
 
   const toggleCuisine = (cuisine: string) => {
@@ -59,6 +61,25 @@ const RestaurantsListings = () => {
           )
         : [...previousSelectedCuisines, cuisine]
     );
+  };
+
+  const handleCuisineKeyDown = (
+    event: React.KeyboardEvent<HTMLInputElement>,
+    currentIndex: number
+  ) => {
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+
+      const nextIndex = Math.min(cuisines.length - 1, currentIndex + 1);
+      cuisineCheckboxRefs.current[nextIndex]?.focus();
+    }
+
+    if (event.key === "ArrowUp") {
+      event.preventDefault();
+
+      const previousIndex = Math.max(0, currentIndex - 1);
+      cuisineCheckboxRefs.current[previousIndex]?.focus();
+    }
   };
 
   const buttonLabel =
@@ -100,11 +121,11 @@ const RestaurantsListings = () => {
           {isOpen && (
             <div className="absolute right-0 z-10 mt-2 w-72 rounded-xl border border-slate-200 bg-white shadow-lg p-4">
               {cuisinesLoading ? (
-                <div className="text-sm text-slate-500">
+                <div className="text-sm text-slate-500" aria-live="polite">
                   Loading cuisines...
                 </div>
               ) : cuisinesError ? (
-                <div className="text-sm text-red-600">
+                <div className="text-sm text-red-600" role="alert">
                   {CUISINES_ERROR_MESSAGE}
                 </div>
               ) : (
@@ -118,15 +139,21 @@ const RestaurantsListings = () => {
                     <span className="text-sm text-slate-700">All</span>
                   </label>
 
-                  {cuisines.map((cuisine) => (
+                  {cuisines.map((cuisine, index) => (
                     <label
                       key={cuisine}
                       className="flex items-center gap-2 px-4 py-2 hover:bg-slate-50"
                     >
                       <input
+                        ref={(element) => {
+                          cuisineCheckboxRefs.current[index] = element;
+                        }}
                         type="checkbox"
                         checked={selectedCuisines.includes(cuisine)}
                         onChange={() => toggleCuisine(cuisine)}
+                        onKeyDown={(event) =>
+                          handleCuisineKeyDown(event, index)
+                        }
                       />
                       <span className="text-sm text-slate-700">{cuisine}</span>
                     </label>

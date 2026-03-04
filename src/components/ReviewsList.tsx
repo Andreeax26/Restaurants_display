@@ -19,10 +19,10 @@ export const ReviewsList = ({ reviews }: ReviewsListProps) => {
   return (
     <section className="mt-10 mb-12 px-4 md:px-0">
       <div className="mb-6 flex items-center justify-between">
-        <div className="text-2xl font-bold">
+        <div className="text-2xl font-bold role=heading aria-level={2}">
           Reviews{" "}
-          <span aria-label={`Total number of reviews: ${reviewCount}`}>
-            ({reviewCount})
+          <span className="sr-only">
+            {`Total number of reviews: ${reviewCount}`}
           </span>
         </div>
       </div>
