@@ -96,7 +96,7 @@ const SearchBar = ({
           role="combobox"
           aria-autocomplete="list"
           aria-expanded={showDropdown}
-          aria-controls={showDropdown ? resultsId : undefined}
+          aria-controls={resultsId}
           aria-disabled={disabled}
           className="
             w-full rounded-md border border-gray-300 bg-white pl-9 py-2 text-sm

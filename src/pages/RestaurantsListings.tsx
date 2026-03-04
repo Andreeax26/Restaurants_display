@@ -121,11 +121,11 @@ const RestaurantsListings = () => {
           {isOpen && (
             <div className="absolute right-0 z-10 mt-2 w-72 rounded-xl border border-slate-200 bg-white shadow-lg p-4">
               {cuisinesLoading ? (
-                <div className="text-sm text-slate-500">
+                <div className="text-sm text-slate-500" aria-live="polite">
                   Loading cuisines...
                 </div>
               ) : cuisinesError ? (
-                <div className="text-sm text-red-600">
+                <div className="text-sm text-red-600" role="alert">
                   {CUISINES_ERROR_MESSAGE}
                 </div>
               ) : (
