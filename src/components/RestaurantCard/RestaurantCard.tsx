@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
 import { MapPin } from "lucide-react";
-import { StarRating } from "./StarRating";
-import { getAverageRating } from "../utils/rating";
-import type { Restaurant } from "../models/SharedModels";
-import { Routes } from "../routes/routes";
+import { StarRating } from "../StarRating/StarRating";
+import { getAverageRating } from "../../utils/rating";
+import type { Restaurant } from "../../models/SharedModels";
+import { Routes } from "../../routes/routes";
 
 type RestaurantCardProps = {
   restaurant: Restaurant;

@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { StarRating } from "./StarRating";
-import type { Review } from "../models/SharedModels";
+import { StarRating } from "./StarRating/StarRating";
+import type { Review } from "./../models/SharedModels";
 import { Avatar } from "./ReviewAvatar";
 
 export const ReviewCard = ({ review }: { review: Review }) => {

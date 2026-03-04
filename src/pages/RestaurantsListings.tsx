@@ -2,7 +2,7 @@ import "tailwindcss";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useOutletContext } from "react-router-dom";
 import type { RestaurantsLayoutContext } from "../components/Layout";
-import { RestaurantCard } from "../components/RestaurantCard";
+import { RestaurantCard } from "../components/RestaurantCard/RestaurantCard";
 import { getCuisines } from "../data/restaurantsService";
 
 const CUISINES_ERROR_MESSAGE =

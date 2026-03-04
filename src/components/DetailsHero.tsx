@@ -1,6 +1,6 @@
 import "tailwindcss";
 import { Link } from "react-router-dom";
-import { StarRating } from "./StarRating";
+import { StarRating } from "./StarRating/StarRating";
 import { Routes } from "../routes/routes";
 import { LuArrowLeft } from "react-icons/lu";
 

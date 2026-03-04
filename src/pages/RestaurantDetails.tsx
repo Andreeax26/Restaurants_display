@@ -5,7 +5,7 @@ import type { Restaurant, Review } from "../models/SharedModels";
 import { DetailsAbout } from "../components/DetailsAbout";
 import { getAverageRating } from "../utils/rating";
 import { DetailsHero } from "../components/DetailsHero";
-import ReviewForm from "../components/ReviewForm";
+import ReviewForm from "../components/ReviewForm/ReviewForm";
 import { ReviewsList } from "../components/ReviewsList";
 
 const RestaurantDetails = () => {
