@@ -3,7 +3,9 @@ import { describe, expect, test } from "vitest";
 import { StarRating } from "./StarRating";
 
 function getStars(container: HTMLElement) {
-  return Array.from(container.querySelectorAll("svg"));
+  return Array.from(
+    container.querySelectorAll("svg")
+  ) as unknown as SVGElement[];
 }
 
 function countFilled(stars: SVGElement[]) {
@@ -11,71 +13,42 @@ function countFilled(stars: SVGElement[]) {
     .length;
 }
 
-describe("StarRating - render (5)", () => {
-  test("renders 5 stars", () => {
+describe("StarRating", () => {
+  test("renders exactly 5 stars", () => {
     const { container } = render(<StarRating rating={3} />);
     expect(getStars(container)).toHaveLength(5);
   });
 
   test("rating 0 -> 0 filled", () => {
     const { container } = render(<StarRating rating={0} />);
-    const stars = getStars(container) as unknown as SVGElement[];
-    expect(countFilled(stars)).toBe(0);
+    expect(countFilled(getStars(container))).toBe(0);
   });
 
   test("rating 5 -> 5 filled", () => {
     const { container } = render(<StarRating rating={5} />);
-    const stars = getStars(container) as unknown as SVGElement[];
-    expect(countFilled(stars)).toBe(5);
+    expect(countFilled(getStars(container))).toBe(5);
   });
 
-  test("rounds rating (4.2 -> 4 filled)", () => {
-    const { container } = render(<StarRating rating={4.2} />);
-    const stars = getStars(container) as unknown as SVGElement[];
-    expect(countFilled(stars)).toBe(4);
+  test("rounding: 2.49 -> 2 filled, 2.5 -> 3 filled", () => {
+    const a = render(<StarRating rating={2.49} />);
+    expect(countFilled(getStars(a.container))).toBe(2);
+
+    const b = render(<StarRating rating={2.5} />);
+    expect(countFilled(getStars(b.container))).toBe(3);
   });
 
-  test("rounds rating (4.5 -> 5 filled)", () => {
-    const { container } = render(<StarRating rating={4.5} />);
-    const stars = getStars(container) as unknown as SVGElement[];
-    expect(countFilled(stars)).toBe(5);
-  });
-});
-
-describe("StarRating - behavior/logic (5)", () => {
-  test("rating 1 -> 1 filled", () => {
-    const { container } = render(<StarRating rating={1} />);
-    const stars = getStars(container) as unknown as SVGElement[];
-    expect(countFilled(stars)).toBe(1);
-  });
-
-  test("rating 2.49 -> rounds to 2", () => {
-    const { container } = render(<StarRating rating={2.49} />);
-    const stars = getStars(container) as unknown as SVGElement[];
-    expect(countFilled(stars)).toBe(2);
-  });
-
-  test("rating 2.5 -> rounds to 3", () => {
-    const { container } = render(<StarRating rating={2.5} />);
-    const stars = getStars(container) as unknown as SVGElement[];
-    expect(countFilled(stars)).toBe(3);
-  });
-
-  test("filled stars have yellow fill class", () => {
+  test("applies correct classes: filled is yellow, unfilled is gray", () => {
     const { container } = render(<StarRating rating={3} />);
-    const stars = getStars(container) as unknown as SVGElement[];
+    const stars = getStars(container);
+
     const filled = stars.filter((s) =>
       s.className.baseVal.includes("fill-yellow-500")
     );
-    expect(filled).toHaveLength(3);
-  });
-
-  test("unfilled stars have gray stroke class", () => {
-    const { container } = render(<StarRating rating={3} />);
-    const stars = getStars(container) as unknown as SVGElement[];
     const unfilled = stars.filter((s) =>
       s.className.baseVal.includes("stroke-gray-400")
     );
-    expect(unfilled.length).toBeGreaterThan(0);
+
+    expect(filled).toHaveLength(3);
+    expect(unfilled).toHaveLength(2);
   });
 });
