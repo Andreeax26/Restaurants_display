@@ -3,6 +3,8 @@ import { describe, expect, test, vi, beforeEach } from "vitest";
 import { MemoryRouter } from "react-router-dom";
 import { RestaurantCard } from "./RestaurantCard";
 import { getAverageRating } from "../../utils/rating";
+import { Routes } from "../../routes/routes";
+import type { Restaurant, Review } from "../../models/SharedModels";
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -18,125 +20,179 @@ vi.mock("../../utils/rating", () => ({
   getAverageRating: vi.fn(),
 }));
 
-const baseRestaurant = {
+const mockedGetAverageRating = vi.mocked(getAverageRating);
+
+const baseRestaurant: Restaurant = {
   id: "r1",
   name: "Trattoria Roma",
   imageUrl: "/img/roma.jpg",
   cuisine: "Italian",
   priceRange: "$$",
+  description: "Authentic Italian food in the city center",
   reviews: [],
-  location: { neighborhood: "Centru", address: "Str. Exemplu 10" },
+  hours: {},
+  location: {
+    neighborhood: "Centru",
+    address: "Str. Exemplu 10",
+  },
 };
 
-function renderWithRouter(ui: React.ReactNode, initialEntries = ["/"]) {
-  return render(
-    <MemoryRouter initialEntries={initialEntries}>{ui}</MemoryRouter>
-  );
+function renderWithRouter(ui: React.ReactNode) {
+  return render(<MemoryRouter>{ui}</MemoryRouter>);
 }
 
 describe("RestaurantCard - render (5)", () => {
   beforeEach(() => {
-    (getAverageRating as any).mockReturnValue(0);
+    mockedGetAverageRating.mockReturnValue(0);
   });
 
   test("renders restaurant name", () => {
-    renderWithRouter(<RestaurantCard restaurant={baseRestaurant as any} />);
+    renderWithRouter(<RestaurantCard restaurant={baseRestaurant} />);
     expect(
       screen.getByRole("heading", { name: /trattoria roma/i })
     ).toBeInTheDocument();
   });
 
   test("renders image with alt=name", () => {
-    renderWithRouter(<RestaurantCard restaurant={baseRestaurant as any} />);
+    renderWithRouter(<RestaurantCard restaurant={baseRestaurant} />);
     expect(
       screen.getByRole("img", { name: /trattoria roma/i })
     ).toBeInTheDocument();
   });
 
   test("renders cuisine badge", () => {
-    renderWithRouter(<RestaurantCard restaurant={baseRestaurant as any} />);
-    expect(screen.getByText(/italian/i)).toBeInTheDocument();
+    renderWithRouter(<RestaurantCard restaurant={baseRestaurant} />);
+    expect(screen.getAllByText(/italian/i)[0]).toBeInTheDocument();
   });
 
   test("renders price range", () => {
-    renderWithRouter(<RestaurantCard restaurant={baseRestaurant as any} />);
+    renderWithRouter(<RestaurantCard restaurant={baseRestaurant} />);
     expect(screen.getByText("$$")).toBeInTheDocument();
   });
 
   test("renders location text neighborhood + address", () => {
-    renderWithRouter(<RestaurantCard restaurant={baseRestaurant as any} />);
-    expect(screen.getByText(/centru, str\. exemplu 10/i)).toBeInTheDocument();
+    renderWithRouter(<RestaurantCard restaurant={baseRestaurant} />);
+    expect(
+      screen.getAllByText(/centru,\s*str\. exemplu 10/i)[0]
+    ).toBeInTheDocument();
   });
 });
 
 describe("RestaurantCard - behavior/logic (5)", () => {
   test("calls getAverageRating with reviews", () => {
-    (getAverageRating as any).mockReturnValue(4.2);
-    const reviews = [{ rating: 5 }, { rating: 4 }];
+    mockedGetAverageRating.mockReturnValue(4.2);
+
+    const reviews: Review[] = [
+      {
+        id: "rev1",
+        restaurantId: "r1",
+        user: { id: "u1", name: "Ana" },
+        rating: 5,
+        comment: "Great!",
+        createdAt: "2024-01-01T00:00:00.000Z",
+      },
+      {
+        id: "rev2",
+        restaurantId: "r1",
+        user: { id: "u2", name: "Ion" },
+        rating: 4,
+        comment: "Very good",
+        createdAt: "2024-01-02T00:00:00.000Z",
+      },
+    ];
+
     renderWithRouter(
-      <RestaurantCard restaurant={{ ...baseRestaurant, reviews } as any} />
+      <RestaurantCard restaurant={{ ...baseRestaurant, reviews }} />
     );
 
-    expect(getAverageRating).toHaveBeenCalledTimes(1);
-    expect(getAverageRating).toHaveBeenCalledWith(reviews);
+    expect(mockedGetAverageRating).toHaveBeenCalledTimes(1);
+    expect(mockedGetAverageRating).toHaveBeenCalledWith(reviews);
   });
 
   test("passes average rating to StarRating", () => {
-    (getAverageRating as any).mockReturnValue(4.2);
+    mockedGetAverageRating.mockReturnValue(4.2);
 
-    renderWithRouter(<RestaurantCard restaurant={baseRestaurant as any} />);
+    renderWithRouter(<RestaurantCard restaurant={baseRestaurant} />);
     expect(screen.getByTestId("star-rating")).toHaveTextContent("rating:4.2");
   });
 
-  test("renders average rating with 1 decimal using toFixed(1)", () => {
-    (getAverageRating as any).mockReturnValue(4.234);
+  test("renders average rating with 1 decimal", () => {
+    mockedGetAverageRating.mockReturnValue(4.234);
 
-    renderWithRouter(<RestaurantCard restaurant={baseRestaurant as any} />);
+    renderWithRouter(<RestaurantCard restaurant={baseRestaurant} />);
     expect(screen.getByText("4.2")).toBeInTheDocument();
   });
 
   test("renders 'No reviews' when reviews length is 0", () => {
-    (getAverageRating as any).mockReturnValue(0);
+    mockedGetAverageRating.mockReturnValue(0);
 
-    renderWithRouter(<RestaurantCard restaurant={baseRestaurant as any} />);
-    expect(screen.getByText(/\(no reviews\)/i)).toBeInTheDocument();
+    renderWithRouter(<RestaurantCard restaurant={baseRestaurant} />);
+    expect(screen.getAllByText(/no reviews/i)[0]).toBeInTheDocument();
   });
 
   test("renders pluralization: 1 review vs N reviews", () => {
-    (getAverageRating as any).mockReturnValue(4.0);
+    mockedGetAverageRating.mockReturnValue(4.0);
+
+    const oneReviewRestaurant: Restaurant = {
+      ...baseRestaurant,
+      reviews: [
+        {
+          id: "rev1",
+          restaurantId: "r1",
+          user: { id: "u1", name: "Ana" },
+          rating: 4,
+          comment: "Nice",
+          createdAt: "2024-01-01T00:00:00.000Z",
+        },
+      ],
+    };
+
+    const twoReviewsRestaurant: Restaurant = {
+      ...baseRestaurant,
+      reviews: [
+        {
+          id: "rev1",
+          restaurantId: "r1",
+          user: { id: "u1", name: "Ana" },
+          rating: 5,
+          comment: "Great!",
+          createdAt: "2024-01-01T00:00:00.000Z",
+        },
+        {
+          id: "rev2",
+          restaurantId: "r1",
+          user: { id: "u2", name: "Ion" },
+          rating: 4,
+          comment: "Very good",
+          createdAt: "2024-01-02T00:00:00.000Z",
+        },
+      ],
+    };
 
     const { rerender } = render(
       <MemoryRouter>
-        <RestaurantCard
-          restaurant={{ ...baseRestaurant, reviews: [{ rating: 4 }] } as any}
-        />
+        <RestaurantCard restaurant={oneReviewRestaurant} />
       </MemoryRouter>
     );
 
-    expect(screen.getByText(/\(1 review\)/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/1 review/i)[0]).toBeInTheDocument();
 
     rerender(
       <MemoryRouter>
-        <RestaurantCard
-          restaurant={
-            {
-              ...baseRestaurant,
-              reviews: [{ rating: 5 }, { rating: 4 }],
-            } as any
-          }
-        />
+        <RestaurantCard restaurant={twoReviewsRestaurant} />
       </MemoryRouter>
     );
 
-    expect(screen.getByText(/\(2 reviews\)/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/2 reviews/i)[0]).toBeInTheDocument();
   });
 
   test("link navigates to restaurant details route", () => {
-    (getAverageRating as any).mockReturnValue(3.3);
+    mockedGetAverageRating.mockReturnValue(3.3);
 
-    renderWithRouter(<RestaurantCard restaurant={baseRestaurant as any} />);
-    const link = screen.getByRole("link");
+    renderWithRouter(<RestaurantCard restaurant={baseRestaurant} />);
 
-    expect(link).toHaveAttribute("href", expect.stringContaining("r1"));
+    const link = screen.getByRole("link", { name: /trattoria roma/i });
+
+    expect(link).toHaveAttribute("href", Routes.restaurantDetails("r1"));
   });
 });

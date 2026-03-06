@@ -1,7 +1,8 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, act, fireEvent } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, test, vi, beforeEach, afterEach } from "vitest";
 import ReviewForm from "./ReviewForm";
+import type { Review } from "../../models/SharedModels";
 
 describe("ReviewForm - behavior/validation (5)", () => {
   const originalFetch = globalThis.fetch;
@@ -35,6 +36,7 @@ describe("ReviewForm - behavior/validation (5)", () => {
     expect(screen.getByText("Please select a rating")).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: "3 star" }));
+
     expect(
       screen.queryByText("Please select a rating")
     ).not.toBeInTheDocument();
@@ -45,6 +47,7 @@ describe("ReviewForm - behavior/validation (5)", () => {
     render(<ReviewForm restaurantId="r1" onReviewCreated={() => {}} />);
 
     await user.type(screen.getByLabelText(/your review/i), "abc");
+
     expect(screen.getByText(/3 \/ 500/)).toBeInTheDocument();
   });
 
@@ -52,45 +55,78 @@ describe("ReviewForm - behavior/validation (5)", () => {
     const user = userEvent.setup();
     const onReviewCreated = vi.fn();
 
-    (globalThis.fetch as any).mockResolvedValue({
+    const createdReview: Review = {
+      id: "rev1",
+      restaurantId: "r1",
+      user: {
+        id: "u1",
+        name: "Ana",
+      },
+      rating: 5,
+      comment: "Great!",
+      createdAt: "2024-01-01T00:00:00.000Z",
+    };
+
+    const fetchMock = vi.mocked(globalThis.fetch);
+
+    fetchMock.mockResolvedValue({
       ok: true,
-      json: async () => ({
-        id: "rev1",
-        user: { name: "Ana" },
-        rating: 5,
-        comment: "Great!",
-        createdAt: "2024-01-01T00:00:00.000Z",
-      }),
-    });
+      json: async () => createdReview,
+    } as Response);
 
     render(<ReviewForm restaurantId="r1" onReviewCreated={onReviewCreated} />);
 
     await user.type(screen.getByLabelText(/your name/i), " Ana ");
     await user.click(screen.getByRole("button", { name: "5 star" }));
     await user.type(screen.getByLabelText(/your review/i), " Great! ");
-    await user.click(screen.getByRole("button", { name: /submit review/i }));
 
-    await waitFor(() => expect(globalThis.fetch).toHaveBeenCalledTimes(1));
-    await waitFor(() => expect(onReviewCreated).toHaveBeenCalledTimes(1));
+    vi.useFakeTimers();
+
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: /submit review/i }));
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+
+    expect(fetchMock).toHaveBeenCalledWith(
+      "http://localhost:8055/restaurant/r1/reviews",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: "Ana",
+          rating: 5,
+          review: "Great!",
+        }),
+      }
+    );
+
+    expect(onReviewCreated).toHaveBeenCalledTimes(1);
+    expect(onReviewCreated).toHaveBeenCalledWith(createdReview);
 
     const status = screen.getByRole("status");
     expect(status.className).toContain("opacity-100");
 
-    await new Promise((r) => setTimeout(r, 4100));
-
-    expect(status.className).toContain("opacity-0");
-
     expect(screen.getByLabelText(/your name/i)).toHaveValue("");
     expect(screen.getByLabelText(/your review/i)).toHaveValue("");
-  }, 20000);
+
+    act(() => {
+      vi.advanceTimersByTime(4000);
+    });
+
+    expect(status.className).toContain("opacity-0");
+  });
 
   test("server error shows alert message from response body error", async () => {
     const user = userEvent.setup();
+    const fetchMock = vi.mocked(globalThis.fetch);
 
-    (globalThis.fetch as any).mockResolvedValue({
+    fetchMock.mockResolvedValue({
       ok: false,
       json: async () => ({ error: "Rating service down" }),
-    });
+    } as Response);
 
     render(<ReviewForm restaurantId="r1" onReviewCreated={() => {}} />);
 
